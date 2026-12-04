@@ -1,25 +1,42 @@
-<header class="catalog__header"><%- include('partial/nav.html') %></header>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog — Pet Store</title>
+</head>
+<body>
+  <header class="catalog__header"><%- include('partial/nav.html') %></header>
 <main class="catalog__main">
-    <h2 class="catalog__title">Dog Food</h2>
+    <h1 class="catalog__title">Dog Food</h1>
     <div class="catalog__container">
-        <div class="catalog__filters">
-            <h3 class="catalog__filters-title">Filters</h3>
-            <hr>
-            <h3 class="catalog__filters-subtitle">Pet Type</h3>
-            <input type="checkbox" checked class="catalog__filters-checkbox">Dogs
-            <input type="checkbox" checked class="catalog__filters-checkbox">Cats
-            <input type="checkbox" checked class="catalog__filters-checkbox">Birds
-            <input type="checkbox" checked class="catalog__filters-checkbox">Rodents
-            <hr>
-            <h3 class="catalog__filters-subtitle">Food Type</h3>
-            <input type="checkbox" checked class="catalog__filters-checkbox">Dry food
-            <input type="checkbox" checked class="catalog__filters-checkbox">Wet food
-            <input type="checkbox" checked class="catalog__filters-checkbox">Treats
-            <input type="checkbox" checked class="catalog__filters-checkbox">Grain-free
-            <hr>
-            <h3 class="catalog__filters-subtitle">Price</h3>
-            <input type="range" min="0" max="3000" />
-        </div>
+        <aside class="catalog__filters" aria-label="Filters">
+            <form class="catalog__filters-form">
+                <h2 class="catalog__filters-title">Filters</h2>
+                <hr>
+                <fieldset class="catalog__filters-group">
+                    <legend class="catalog__filters-subtitle">Pet Type</legend>
+                    <label><input type="checkbox" name="pet" value="dogs" checked class="catalog__filters-checkbox"> Dogs</label>
+                    <label><input type="checkbox" name="pet" value="cats" checked class="catalog__filters-checkbox"> Cats</label>
+                    <label><input type="checkbox" name="pet" value="birds" checked class="catalog__filters-checkbox"> Birds</label>
+                    <label><input type="checkbox" name="pet" value="rodents" checked class="catalog__filters-checkbox"> Rodents</label>
+                </fieldset>
+                <hr>
+                <fieldset class="catalog__filters-group">
+                    <legend class="catalog__filters-subtitle">Food Type</legend>
+                    <label><input type="checkbox" name="food" value="dry" checked class="catalog__filters-checkbox"> Dry food</label>
+                    <label><input type="checkbox" name="food" value="wet" checked class="catalog__filters-checkbox"> Wet food</label>
+                    <label><input type="checkbox" name="food" value="treats" checked class="catalog__filters-checkbox"> Treats</label>
+                    <label><input type="checkbox" name="food" value="grain-free" checked class="catalog__filters-checkbox"> Grain-free</label>
+                </fieldset>
+                <hr>
+                <fieldset class="catalog__filters-group">
+                    <legend class="catalog__filters-subtitle">Price</legend>
+                    <label for="price">Price</label>
+                    <input type="range" id="price" name="price" min="0" max="3000" />
+                </fieldset>
+            </form>
+        </aside>
         <div class="catalog__items">
             <article class="catalog__item">
                 <img class="catalog__item-image" src="assets\catalog\item-temp.svg" alt="temp item"/>
@@ -49,3 +66,6 @@
     </div>
 </main>
 <footer class="catalog__footer"><%- include('partial/footer.html') %></footer>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

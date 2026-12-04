@@ -1,42 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Pet Store</title>
+</head>
+<body>
 <header class="cart__header"><%- include('partial/nav.html') %></header>
 <main class="cart__main">
-    <h2>Your Cart</h2>
+    <h1>Your Cart</h1>
 
     <div class="product-details__cart">
         <div class="product-details__cart-items">
             <article class="product-details__cart-item">
                 <img src="assets\catalog\item-temp.svg" alt="temp item" class="product-details__image"/>
                 <div class="product-details__cart-item-info">
-                    <h3 class="product-details__title">Grain-Free Chicken Dry Dog Food</h3>
+                    <h2 class="product-details__title">Grain-Free Chicken Dry Dog Food</h2>
                     <p class="product-details__size">Size: 10 kg</p>
                 </div>
                 <button class="product-details__button button-count">+ 1 -</button>
                 <p class="product-details__price">₴1,240</p>
-                <a href="#" class="product-details__button button-secondary">X</a>
+                <button type="button" class="product-details__button button-secondary" aria-label="Remove Grain-Free Chicken Dry Dog Food from cart"><span aria-hidden="true">X</span></button>
             </article>
             <article class="product-details__cart-item">
                 <img src="assets\catalog\item-temp.svg" alt="temp item" class="product-details__image"/>
                 <div class="product-details__cart-item-info">
-                    <h3 class="product-details__title">Salmon Cat Food</h3>
+                    <h2 class="product-details__title">Salmon Cat Food</h2>
                     <p class="product-details__size">Size: 2 kg</p>
                 </div>
                 <button class="product-details__button button-count">+ 1 -</button>
                 <p class="product-details__price">₴1,040</p>
-                <a href="#" class="product-details__button button-secondary">X</a>
+                <button type="button" class="product-details__button button-secondary" aria-label="Remove Salmon Cat Food from cart"><span aria-hidden="true">X</span></button>
             </article>
             <article class="product-details__cart-item">
                 <img src="assets\catalog\item-temp.svg" alt="temp item" class="product-details__image"/>
                 <div class="product-details__cart-item-info">
-                    <h3 class="product-details__title">Parrot Grain Mix</h3>
+                    <h2 class="product-details__title">Parrot Grain Mix</h2>
                     <p class="product-details__size">Size: 800 g</p>
                 </div>
                 <button class="product-details__button button-count">+ 1 -</button>
                 <p class="product-details__price">₴180</p>
-                <a href="#" class="product-details__button button-secondary">X</a>
+                <button type="button" class="product-details__button button-secondary" aria-label="Remove Parrot Grain Mix from cart"><span aria-hidden="true">X</span></button>
             </article>
         </div>
         <article class="product-details__cart-summary">
-            <h3 class="product-details__summary-title">Order Summary</h3>
+            <h2 class="product-details__summary-title">Order Summary</h2>
             <div class="product-details__summary-item">
                 <p class="product-details__summary-label">Subtotal</p>
                 <p class="product-details__summary-value">₴2,460</p>
@@ -55,3 +63,6 @@
     </div>
 </main>
 <footer class="product-details__footer"><%- include('partial/footer.html') %></footer>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

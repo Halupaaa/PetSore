@@ -1,11 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product details — Pet Store</title>
+</head>
+<body>
 <header class="product-details__header"><%- include('partial/nav.html') %></header>
 <main class="product-details__main">
     <div class="product-details__container">
         <img class="product-details__image" src="assets\catalog\item-temp.svg" alt="temp item"/>
         <div class="product-details__info">
-            <h2 class="product-details__title">Grain-Free Chicken Dry Dog Food</h2>
-            <br>
-            <h2 class="product-details__price">₴1,240</h2>
+            <h1 class="product-details__title">Grain-Free Chicken Dry Dog Food</h1>
+            <p class="product-details__price">₴1,240</p>
             <p class="product-details__pack-size">Pack size</p>
             <div class="product-details__buttons">
                 <button class="product-details__button button-secondary">1.5 kg</button>
@@ -20,12 +27,12 @@
     </div>
     <div>
         <div>
-            <h3 class="product-details__section-title">Ingredients</h3>
+            <h2 class="product-details__section-title">Ingredients</h2>
             <p class="product-details__ingredients">Chicken meal (32%), brown rice, oat groats, chicken fat, dried beet pulp, flaxseed, dried egg, fish oil, chicory root, vitamins and minerals.</p>
             <p class="product-details__description">No artificial colors, flavors or preservatives. Suitable for adult dogs of medium and large breeds from 12 months of age.</p>
         </div>
         <div class="product-details__nutritional-value">
-            <h3 class="product-details__section-title">Nutritional value</h3>
+            <h2 class="product-details__section-title">Nutritional value</h2>
             <div class="product-details__nutritional-value-item">
                 <p class="product-details__nutritional-value-item-label">Crude protein</p>
                 <p class="product-details__nutritional-value-item-value">26%</p>
@@ -54,3 +61,6 @@
     </div>
 </main>
 <footer class="product-details__footer"><%- include('partial/footer.html') %></footer>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
