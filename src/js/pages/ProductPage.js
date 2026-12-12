@@ -1,6 +1,6 @@
 import { ItemService } from "../api/ItemService.js";
 import { CartStore } from "../core/CartStore.js";
-import { el, qs, imageUrl, withFallback, formatPrice } from "../core/utils.js";
+import { el, qs, imageUrl, withFallback, formatPrice, setJsonLd, absoluteUrl, productUrl } from "../core/utils.js";
 
 export class ProductPage {
   constructor(root) {
@@ -50,9 +50,33 @@ export class ProductPage {
 
     this.renderPacks();
     this.renderNutrition();
+    this.renderJsonLd();
 
     this.packs.addEventListener("change", () => this.updatePrice());
     this.addToCart.addEventListener("click", () => this.addSelectedToCart());
+  }
+
+  renderJsonLd() {
+    const product = this.product;
+    const offers = [];
+    for (const pack of product.packs) {
+      offers.push({
+        "@type": "Offer",
+        name: pack.size,
+        price: pack.price,
+        priceCurrency: "UAH",
+        availability: pack.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        url: productUrl(product.id)
+      });
+    }
+    setJsonLd("product-jsonld", {
+      "@type": "Product",
+      name: product.name,
+      sku: product.id,
+      image: absoluteUrl(imageUrl(product.image)),
+      description: product.ingredients?.composition ?? product.name,
+      offers
+    });
   }
 
   renderPacks() {

@@ -1,7 +1,7 @@
 import { ItemService } from "../api/ItemService.js";
 import { ListView } from "../components/ListView.js";
 import { Paginator } from "../components/Paginator.js";
-import { debounce, qs, qsa } from "../core/utils.js";
+import { debounce, qs, qsa, setJsonLd, productUrl } from "../core/utils.js";
 
 const PAGE_SIZE = 6;
 
@@ -156,6 +156,16 @@ export class CatalogPage {
 
     const items = this.service.search(this.params);
     this.paginator.render(items.length);
-    this.listView.render(this.paginator.slice(items));
+    const visible = this.paginator.slice(items);
+    this.listView.render(visible);
+    this.renderJsonLd(visible);
+  }
+
+  renderJsonLd(products) {
+    const list = [];
+    for (let i = 0; i < products.length; i++) {
+      list.push({ "@type": "ListItem", position: i + 1, name: products[i].shortName, url: productUrl(products[i].id) });
+    }
+    setJsonLd("catalog-jsonld", { "@type": "ItemList", name: this.title.textContent, itemListElement: list });
   }
 }
