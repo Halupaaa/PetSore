@@ -10,12 +10,14 @@ export class ListView {
       node.remove();
     }
 
+    const fragment = document.createDocumentFragment();
     if (products.length === 0) {
-      this.container.append(el("p", { className: "catalog__empty", textContent: "No products found." }));
+      fragment.append(el("p", { className: "catalog__empty", textContent: "No products found." }));
     }
     for (const product of products) {
-      this.container.append(this.card(product));
+      fragment.append(this.card(product));
     }
+    this.container.append(fragment);
   }
 
   card(product) {

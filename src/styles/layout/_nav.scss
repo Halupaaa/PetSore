@@ -47,7 +47,7 @@
 }
 
 .nav__link {
-  font-size: em($m-body);
+  font-size: rem($m-body);
   font-weight: 400;
   &:hover { color: var(--color-accent); }
 }
@@ -67,7 +67,7 @@
   border: $border-width solid $stroke;
   border-radius: $radius-pill;
   font: inherit;
-  font-size: em($m-body);
+  font-size: rem($m-body);
 
   &::placeholder { color: $text-muted; }
   &:focus, &:focus-visible { outline: none; }

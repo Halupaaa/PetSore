@@ -16,27 +16,27 @@
   @include large-screens { flex-direction: row; }
 }
 
-.footer__content .footer__content {
+.footer__columns {
   @include grid(2, 32px 24px);
   align-items: start;
   width: 100%;
   @include large-screens { @include flex(row, flex-start, stretch, 48px); width: auto; margin-right: 32px; }
   @include extra-large-screens { gap: 144px; margin-right: 56px; }
 }
-.footer__content .footer__content > .footer__column:last-child {
+.footer__column--wide {
   grid-column: 1 / -1;
   @include large-screens { grid-column: auto; }
 }
 
 .footer__logo-title {
   margin: 0;
-  font-size: em($h2 - 8px);
+  font-size: rem($h2 - 8px);
   line-height: 1.2;
   color: $accent;
 }
 .footer__logo-text { 
   margin: 12px 0 0; 
-  font-size: em($body); 
+  font-size: rem($body); 
 }
 
 .footer__column {
@@ -45,16 +45,16 @@
 }
 .footer__column-title {
   margin: 0 0 4px;
-  font-size: em($m-h3);
+  font-size: rem($m-h3);
   line-height: 1.2;
   color: $accent;
 }
 .footer__column-text {
   margin: 0;
-  font-size: em($m-body);
+  font-size: rem($m-body);
   font-weight: bold;
   line-height: 1.4;
-  @include large-screens { font-size: em($label); }
+  @include large-screens { font-size: rem($label); }
 }
 a.footer__column-text:hover { color: $accent; }
 
@@ -63,7 +63,7 @@ a.footer__column-text:hover { color: $accent; }
   padding-top: 20px;
   border-top: 1px solid color-mix($surface, $accent-dark, 12%);
   text-align: center;
-  font-size: em($label);
+  font-size: rem($label);
   font-weight: bold;
   color: $surface-light;
   @include large-screens { margin-top: 24px; }

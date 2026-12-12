@@ -20,12 +20,12 @@
             <p class="product-details__pack-size">Pack size</p>
             <div class="product-details__buttons" role="radiogroup" aria-label="Pack size" data-product-packs></div>
             <div class="product-details__quantity">
-                <div class="product-details__button button-count" data-quantity role="group" aria-label="Quantity">
+                <div class="button-count product-details__counter" data-quantity role="group" aria-label="Quantity">
                     <button class="button-count__btn" type="button" data-quantity-minus aria-label="Decrease quantity">−</button>
                     <output class="button-count__value" data-quantity-value aria-live="polite">1</output>
                     <button class="button-count__btn" type="button" data-quantity-plus aria-label="Increase quantity">+</button>
                 </div>
-                <a href="./cart.html" class="product-details__button button-primary" data-add-to-cart>Add to cart</a>
+                <a href="./cart.html" class="button-primary product-details__add" data-add-to-cart>Add to cart</a>
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
         </div>
         <div class="col-12 col-md-6">
         <div class="product-details__nutritional-value" data-product-nutrition>
-            <h2 class="product-details__section-title">Nutritional value</h2>
+            <h2 class="product-details__nutritional-title">Nutritional value</h2>
             <div data-product-nutrition-list></div>
         </div>
         </div>

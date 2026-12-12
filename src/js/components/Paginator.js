@@ -32,12 +32,13 @@ export class Paginator {
     }
 
     this.container.hidden = pages <= 1;
-    this.container.replaceChildren();
-    this.container.append(this.button("‹", this.page - 1, this.page === 1));
+    const fragment = document.createDocumentFragment();
+    fragment.append(this.button("‹", this.page - 1, this.page === 1));
     for (let number = 1; number <= pages; number++) {
-      this.container.append(this.button(String(number), number, false));
+      fragment.append(this.button(String(number), number, false));
     }
-    this.container.append(this.button("›", this.page + 1, this.page === pages));
+    fragment.append(this.button("›", this.page + 1, this.page === pages));
+    this.container.replaceChildren(fragment);
   }
 
   button(text, page, disabled) {

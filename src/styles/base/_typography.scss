@@ -5,23 +5,23 @@ h1, h2, h3 {
   margin: 0;
 }
 
-h1 { font-size: em($m-h1); }
-h2 { font-size: em($m-h2); }
-h3 { font-size: em($m-h3); }
+h1 { font-size: rem($m-h1); }
+h2 { font-size: rem($m-h2); }
+h3 { font-size: rem($m-h3); }
 
 p {
-  font-size: em($m-body);
+  font-size: rem($m-body);
   line-height: 1.6;
 }
 
-label { font-size: em($m-label); font-weight: 600; }
-small { font-size: em($m-caption); }
+label { font-size: rem($m-label); font-weight: 600; }
+small { font-size: rem($m-caption); }
 
 @include large-screens {
-  h1 { font-size: em($h1); }
-  h2 { font-size: em($h2); }
-  h3 { font-size: em($h3); }
-  p  { font-size: em($body); }
-  label { font-size: em($label); }
-  small { font-size: em($caption); }
+  h1 { font-size: rem($h1); }
+  h2 { font-size: rem($h2); }
+  h3 { font-size: rem($h3); }
+  p  { font-size: rem($body); }
+  label { font-size: rem($label); }
+  small { font-size: rem($caption); }
 }

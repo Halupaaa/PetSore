@@ -1,7 +1,7 @@
 import { ItemService } from "../api/ItemService.js";
 import { ListView } from "../components/ListView.js";
 import { Paginator } from "../components/Paginator.js";
-import { qs, qsa } from "../core/utils.js";
+import { debounce, qs, qsa } from "../core/utils.js";
 
 const PAGE_SIZE = 6;
 
@@ -21,14 +21,21 @@ export class CatalogPage {
     await this.service.getAll();
     this.showParams();
 
+    // typing sends many events, so the list is redrawn only when the user stops for a moment
+    const updateSoon = debounce(() => this.update(true));
     const onForm = (event) => {
-      if (event.detail !== "restore") {
-        this.update(event.target.type === "number" && event.type === "input");
+      if (event.detail === "restore") {
+        return;
+      }
+      if (event.target.type === "number" && event.type === "input") {
+        updateSoon();
+      } else {
+        this.update(false);
       }
     };
     this.form.addEventListener("change", onForm);
     this.form.addEventListener("input", onForm);
-    this.searchInput.addEventListener("input", () => this.update(true));
+    this.searchInput.addEventListener("input", updateSoon);
 
     // back / forward buttons: read the filters from the address again
     window.addEventListener("popstate", () => {

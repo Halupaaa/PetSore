@@ -5,11 +5,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 24px;
+  padding: em(10px, $m-label) em(24px, $m-label);
   border: 0;
   border-radius: $radius-pill;
   font-family: $font-body;
-  font-size: em($m-label);
+  font-size: rem($m-label);
   font-weight: 600;
   cursor: pointer;
   transition: background-color $transition-fast, transform $transition-fast;

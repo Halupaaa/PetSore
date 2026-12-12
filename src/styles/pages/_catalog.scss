@@ -10,7 +10,7 @@
 .catalog__filters-toggle {
   width: 100%;
   height: 48px;
-  font-size: em($m-body);
+  font-size: rem($m-body);
   font-weight: 400;
 }
 .catalog__chips {
@@ -30,10 +30,10 @@
   border: 0;
   border-radius: $radius-pill;
   font: inherit;
-  font-size: em($m-label);
+  font-size: rem($m-label);
   font-weight: 600;
   cursor: pointer;
-  &::after { content: "\d7 "; font-size: em(18px); line-height: 1; }
+  &::after { content: "\d7 "; font-size: rem(18px); line-height: 1; }
 }
 
 .catalog__filters {
@@ -43,18 +43,18 @@
   &.is-open { display: block; }
   @include large-screens { display: block; }
 
-  hr { border: 0; border-top: 1px solid color-mix($accent-dark, $surface-light, 20%); margin: 16px 0; }
 }
-.catalog__filters-title { font-size: em($m-h3); }
+.catalog__divider { border: 0; border-top: 1px solid color-mix($accent-dark, $surface-light, 20%); margin: 16px 0; }
+.catalog__filters-title { font-size: rem($m-h3); }
 .catalog__filters-group {
   @include flex(column, flex-start, stretch, 8px);
   margin: 0;
   padding: 0;
   border: 0;
 
-  label { @include flex-center(12px); font-size: em($m-body); cursor: pointer; }
+  label { @include flex-center(12px); font-size: rem($m-body); cursor: pointer; }
 }
-.catalog__filters-subtitle { margin-bottom: 8px; padding: 0; font-family: $font-heading; font-size: em($m-body); }
+.catalog__filters-subtitle { margin-bottom: 8px; padding: 0; font-family: $font-heading; font-size: rem($m-body); }
 
 .catalog__filters-checkbox {
   appearance: none;
@@ -101,7 +101,7 @@
   border: $border-width solid $stroke;
   border-radius: 50%;
   font: inherit;
-  font-size: em(18px);
+  font-size: rem(18px);
   font-weight: 600;
   cursor: pointer;
   transition: background-color $transition-fast;
@@ -134,9 +134,9 @@
 }
 .catalog__item-title {
   margin: 0;
-  font-size: em(18px);
+  font-size: rem(18px);
   line-height: 1.3;
-  @include large-screens { font-size: em($h3); }
+  @include large-screens { font-size: rem($h3); }
 }
 .catalog__item-details {
   @include flex(column, flex-start, stretch, 8px);
@@ -146,11 +146,11 @@
 .catalog__item-price { 
   margin: 0; 
   font-weight: 600; 
-  font-size: em($body); 
+  font-size: rem($body); 
 }
 .catalog__item-button { 
   padding: 8px 20px; 
-  font-size: em($label); 
+  font-size: rem($label); 
 }
 
 .price-fields {
@@ -161,7 +161,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
-    font-size: em($m-label);
+    font-size: rem($m-label);
     font-weight: 600;
   }
   &__input {

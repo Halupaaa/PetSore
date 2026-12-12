@@ -52,7 +52,7 @@ export class ProductPage {
   }
 
   renderPacks() {
-    this.packs.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     for (const pack of this.product.packs) {
       const input = el("input", {
@@ -68,13 +68,14 @@ export class ProductPage {
       if (!pack.inStock) {
         text = pack.size + " (out of stock)";
       }
-      const caption = el("span", { className: "product-details__button button-secondary", textContent: text });
+      const caption = el("span", { className: "button-secondary product-details__pill", textContent: text });
 
       const label = el("label", { className: "product-details__pack" });
       label.append(input, caption);
-      this.packs.append(label);
+      fragment.append(label);
     }
 
+    this.packs.replaceChildren(fragment);
     this.updatePrice();
   }
 
@@ -101,15 +102,16 @@ export class ProductPage {
     const rows = this.product.nutritionalValue;
 
     this.nutrition.hidden = rows.length === 0;
-    this.nutritionList.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     for (const row of rows) {
       const label = el("p", { className: "product-details__nutritional-value-item-label", textContent: row.label });
       const value = el("p", { className: "product-details__nutritional-value-item-value", textContent: row.value });
       const item = el("div", { className: "product-details__nutritional-value-item" });
       item.append(label, value);
-      this.nutritionList.append(item);
+      fragment.append(item);
     }
+    this.nutritionList.replaceChildren(fragment);
   }
 
   addSelectedToCart() {

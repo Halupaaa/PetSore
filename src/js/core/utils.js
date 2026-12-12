@@ -7,10 +7,18 @@ export const qsa = (sel, el = document) => [...el.querySelectorAll(sel)];
 export const el = (tag, attrs = {}) => Object.assign(document.createElement(tag), attrs);
 
 export const withFallback = (image) => {
-  image.onerror = () => {
+  image.addEventListener("error", () => {
     image.src = placeholder;
-  };
+  }, { once: true });
   return image;
+};
+
+export const debounce = (fn, delay = 300) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
 };
 
 // "assets/catalog/dog/x.jpg" -> the file url that the build copied (or the same path in dev)

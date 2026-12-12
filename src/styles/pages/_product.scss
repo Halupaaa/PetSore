@@ -6,7 +6,7 @@
   @include large-screens { padding: 40px $page-padding 112px; }
   @include extra-large-screens { padding-inline: $page-padding-wide; }
 }
-.cart__main > h1 {
+.cart__title {
   @include text-style($m-h2, $h2);
 }
 
@@ -26,29 +26,26 @@
   border-radius: $radius-l;
   object-fit: contain;
 }
-.product-details__container > .product-details__image {
-  aspect-ratio: 626 / 540;
-  object-fit: cover;
-}
 
 .product-details__info { @include flex(column); }
-.product-details__info .product-details__title {
+.product-details__title {
   margin: 0 0 24px;
   @include text-style($m-h2, $h2, 1.2);
   @include large-screens { margin-bottom: 64px; }
 }
-.product-details__info .product-details__price {
+.product-details__price {
   margin: 0 0 24px;
   @include text-style($m-h2, $h2);
+  font-weight: 700;
+  line-height: 1.2;
   @include large-screens { margin-bottom: 72px; }
 }
-.product-details__price { font-weight: 700; line-height: 1.2; }
 .product-details__pack-size,
-.product-details__size { margin: 0; color: $text-muted; font-size: em($label); }
-.product-details__info .product-details__pack-size { margin-bottom: 12px; @include large-screens { margin-bottom: 24px; } }
+.product-details__size { margin: 0; color: $text-muted; font-size: rem($label); }
+.product-details__pack-size { margin-bottom: 12px; @include large-screens { margin-bottom: 24px; } }
 
 .product-details__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; @include large-screens { margin-bottom: 79px; } }
-.product-details__buttons .product-details__button {
+.product-details__pill {
   min-width: 97px;
   height: 46px;
   padding: 0 24px;
@@ -56,6 +53,7 @@
   color: $text;
   border: 2px solid $stroke;
   font-weight: 400;
+  &:hover { background: $surface; }
 }
 
 .product-details__pack { font-size: $m-body; position: relative; display: inline-flex; cursor: pointer; }
@@ -66,18 +64,18 @@
   opacity: 0;
   cursor: pointer;
 
-  &:checked + .product-details__button {
+  &:checked + .product-details__pill {
     background: $accent-dark;
     border-color: $accent-dark;
     color: $accent;
   }
   &:disabled { cursor: not-allowed; }
-  &:disabled + .product-details__button { opacity: .45; text-decoration: line-through; }
-  &:focus-visible + .product-details__button { outline: 2px solid $accent-dark; outline-offset: 2px; }
+  &:disabled + .product-details__pill { opacity: .45; text-decoration: line-through; }
+  &:focus-visible + .product-details__pill { outline: 2px solid $accent-dark; outline-offset: 2px; }
 }
 
 .product-details__quantity { display: flex; align-items: stretch; gap: 18px; }
-.product-details__quantity .button-count {
+.product-details__counter {
   justify-content: space-between;
   gap: 16px;
   width: 153px;
@@ -85,23 +83,23 @@
   padding: 0 24px;
   background: $surface;
   border: 2px solid $accent-dark;
-  font-size: em($m-body);
+  font-size: rem($m-body);
   font-weight: 400;
+  &:hover { background: $surface; }
 }
-.product-details__quantity .button-primary { flex: 1; height: 51px; }
+.product-details__add { flex: 1; height: 51px; }
 
 .product-details__sections { align-items: flex-start; }
 .product-details__section-title { margin: 0 0 16px; @include text-style($m-h3, $h3); }
 .product-details__ingredients,
-.product-details__description { margin: 0 0 20px; font-size: em($m-body); line-height: 1.55; @include large-screens { font-size: em(18px); line-height: 28px; } }
+.product-details__description { margin: 0 0 20px; font-size: rem($m-body); line-height: 1.55; @include large-screens { font-size: rem(18px); line-height: 28px; } }
 
 .product-details__nutritional-value {
   padding: 24px;
   @include card($radius-l);
   @include large-screens { padding: 20px 28px 8px; }
-
-  .product-details__section-title { margin-bottom: 8px; }
 }
+.product-details__nutritional-title { margin: 0 0 8px; @include text-style($m-h3, $h3); }
 .product-details__nutritional-value-item {
   display: flex;
   align-items: center;
@@ -109,11 +107,9 @@
   padding-block: 15px;
   border-bottom: 1px solid color-mix($accent-dark, $surface, 12%);
   &:last-child { border-bottom: 0; }
-
-  p { margin: 0; }
 }
-.product-details__nutritional-value-item-label { font-size: em($label); color: $text-muted; }
-.product-details__nutritional-value-item-value { font-size: em(18px); font-weight: 700; }
+.product-details__nutritional-value-item-label { margin: 0; font-size: rem($label); color: $text-muted; }
+.product-details__nutritional-value-item-value { margin: 0; font-size: rem(18px); font-weight: 700; }
 
 .product-details__cart {
   @include grid(1, 24px);
@@ -146,40 +142,42 @@
 
     > :nth-child(3), > :nth-child(4) { justify-self: stretch; }
   }
-
-  .product-details__image {
-    width: 80px;
-    height: 80px;
-    border-radius: 16px;
-    object-fit: cover;
-    @include large-screens { width: 123px; height: 123px; }
-  }
-  .product-details__title { margin: 0 0 8px; font-size: em($m-body); line-height: 1.3; @include large-screens { font-size: em($h3); } }
-  .product-details__size { font-size: em($m-label); }
-
-  .button-count {
-    justify-content: space-between;
-    width: 128px;
-    height: 48px;
-    padding: 0 20px;
-    background: $surface;
-    border: 2px solid $accent-dark;
-    font-size: em($m-body);
-    font-weight: 400;
-  }
-  .product-details__price { margin: 0; font-size: em($m-body); font-weight: 400; text-align: right; @include large-screens { font-size: em($body); } }
 }
 
-.product-details__cart-item > .button-secondary {
+.product-details__cart-image {
+  width: 80px;
+  height: 80px;
+  background: $surface-light;
+  border-radius: 16px;
+  object-fit: cover;
+  @include large-screens { width: 123px; height: 123px; }
+}
+.product-details__cart-title { margin: 0 0 8px; font-size: rem($m-body); line-height: 1.3; @include large-screens { font-size: rem($h3); } }
+.product-details__size { font-size: rem($m-label); }
+.product-details__cart-counter {
+  justify-content: space-between;
+  width: 128px;
+  height: 48px;
+  padding: 0 20px;
+  background: $surface;
+  border: 2px solid $accent-dark;
+  font-size: rem($m-body);
+  font-weight: 400;
+  &:hover { background: $surface; }
+}
+.product-details__cart-price { margin: 0; font-size: rem($m-body); font-weight: 400; line-height: 1.2; text-align: right; @include large-screens { font-size: rem($body); } }
+
+.product-details__remove {
   width: 32px;
   height: 32px;
   padding: 0;
   background: $surface;
   color: $text;
   border: 2px solid $stroke;
-  font-size: em($m-label);
+  font-size: rem($m-label);
   font-weight: 400;
   line-height: 1;
+  &:hover { background: $surface; }
 }
 
 .product-details__cart-summary {
@@ -187,21 +185,20 @@
   @include card($radius-l, $surface-light);
   color: $text;
   @include large-screens { padding: 32px; }
-
-  hr { border: 0; border-top: 1px solid color-mix($accent-dark, $surface-light, 45%); margin: 20px 0; }
-  .button-primary { display: flex; width: 100%; height: 59px; margin-top: 24px; }
 }
+.product-details__divider { border: 0; border-top: 1px solid color-mix($accent-dark, $surface-light, 45%); margin: 20px 0; }
+.product-details__buy { display: flex; width: 100%; height: 59px; margin-top: 24px; }
 .product-details__summary-title { margin: 0 0 24px; @include text-style($m-h3, $h3); color: $text; }
 .product-details__summary-item { display: flex; align-items: center; justify-content: space-between; }
 .product-details__summary-item + .product-details__summary-item { margin-top: 20px; }
 .product-details__summary-label,
-.product-details__summary-value { margin: 0; font-size: em($m-label); @include large-screens { font-size: em($label); } }
+.product-details__summary-value { margin: 0; font-size: rem($m-label); @include large-screens { font-size: rem($label); } }
 .product-details__summary-value { font-weight: 400; }
-.product-details__summary-item:last-of-type .product-details__summary-label { font-weight: 700; }
-.product-details__summary-item:last-of-type .product-details__summary-value {
-  font-size: em($m-h2);
+.product-details__summary-label--total { font-weight: 700; }
+.product-details__summary-value--total {
+  font-size: rem($m-h2);
   font-weight: 700;
-  @include large-screens { font-size: em($h2 - 8px); }
+  @include large-screens { font-size: rem($h2 - 8px); }
 }
 
 .cart__empty { margin: 0; padding: 32px 0; text-align: center; color: $text-muted; a { text-decoration: underline; color: $text; } }

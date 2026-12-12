@@ -10,7 +10,7 @@
 <body>
 <header class="cart__header"><%- include('partial/nav.html') %></header>
 <main class="cart__main" data-page="cart">
-    <h1 class="mb-5">Your Cart</h1>
+    <h1 class="cart__title mb-5">Your Cart</h1>
 
     <div class="product-details__cart">
         <div class="product-details__cart-items" data-cart-items></div>
@@ -24,12 +24,12 @@
                 <p class="product-details__summary-label">Shipping</p>
                 <p class="product-details__summary-value" data-cart-shipping>₴0</p>
             </div>
-            <hr>
+            <hr class="product-details__divider">
             <div class="product-details__summary-item">
-                <p class="product-details__summary-label">Total</p>
-                <p class="product-details__summary-value" data-cart-total>₴0</p>
+                <p class="product-details__summary-label product-details__summary-label--total">Total</p>
+                <p class="product-details__summary-value product-details__summary-value--total" data-cart-total>₴0</p>
             </div>
-            <a href="#" class="product-details__button button-primary" data-cart-buy>BUY</a>
+            <a href="#" class="button-primary product-details__buy" data-cart-buy>BUY</a>
         </article>
     </div>
 </main>

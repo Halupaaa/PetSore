@@ -1,6 +1,10 @@
 @use "sass:math";
 @use "sass:color";
 
+@function rem($pixels, $base: 16px) {
+  @return math.div($pixels, $base) * 1rem;
+}
+
 @function em($pixels, $context: 16px) {
   @return math.div($pixels, $context) * 1em;
 }

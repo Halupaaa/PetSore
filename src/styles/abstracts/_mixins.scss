@@ -45,11 +45,11 @@
 }
 
 @mixin text-style($mobile, $desktop: $mobile, $line-height: null, $weight: null) {
-  font-size: em($mobile);
+  font-size: rem($mobile);
   @if $line-height { line-height: $line-height; }
   @if $weight { font-weight: $weight; }
   @if $desktop != $mobile {
-    @include large-screens { font-size: em($desktop); }
+    @include large-screens { font-size: rem($desktop); }
   }
 }
 

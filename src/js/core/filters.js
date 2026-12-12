@@ -11,7 +11,7 @@ export function initFilters() {
   const checkboxes = panel.querySelectorAll('input[type="checkbox"]');
 
   function renderChips() {
-    chips.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     for (const box of checkboxes) {
       if (!box.checked) {
@@ -28,8 +28,9 @@ export function initFilters() {
 
       const item = el("li");
       item.append(button);
-      chips.append(item);
+      fragment.append(item);
     }
+    chips.replaceChildren(fragment);
   }
 
   toggle.addEventListener("click", () => {

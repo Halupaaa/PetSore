@@ -55,8 +55,8 @@ export class CartPage {
   }
 
   render(message) {
-    this.list.replaceChildren();
-    this.list.append(el("h2", { className: "visually-hidden", textContent: "Cart items" }));
+    const fragment = document.createDocumentFragment();
+    fragment.append(el("h2", { className: "visually-hidden", textContent: "Cart items" }));
 
     let subtotal = 0;
     let count = 0;
@@ -67,14 +67,15 @@ export class CartPage {
       if (!pack) {
         continue;
       }
-      this.list.append(this.row(item, product, pack));
+      fragment.append(this.row(item, product, pack));
       subtotal += pack.price * item.qty;
       count++;
     }
 
     if (count === 0) {
-      this.list.append(this.emptyMessage(message));
+      fragment.append(this.emptyMessage(message));
     }
+    this.list.replaceChildren(fragment);
 
     const shipping = count > 0 ? SHIPPING : 0;
     this.subtotal.textContent = formatPrice(subtotal);
@@ -98,34 +99,44 @@ export class CartPage {
     row.dataset.id = item.id;
     row.dataset.size = item.size;
 
-    const image = withFallback(el("img", { className: "product-details__image", src: imageUrl(product.image), alt: product.name }));
+    const image = withFallback(el("img", { className: "product-details__cart-image", src: imageUrl(product.image), alt: product.name }));
 
     const info = el("div", { className: "product-details__cart-item-info" });
     info.append(
-      el("h2", { className: "product-details__title", textContent: product.name }),
+      el("h2", { className: "product-details__cart-title", textContent: product.name }),
       el("p", { className: "product-details__size", textContent: "Size: " + item.size })
     );
 
-    const price = el("p", { className: "product-details__price", textContent: formatPrice(pack.price * item.qty) });
+    const price = el("p", { className: "product-details__cart-price", textContent: formatPrice(pack.price * item.qty) });
 
-    const remove = el("button", { type: "button", className: "product-details__button button-secondary" });
+    const remove = el("button", { type: "button", className: "button-secondary product-details__remove" });
     remove.dataset.cartRemove = "";
     remove.setAttribute("aria-label", "Remove " + product.name + " from cart");
-    remove.innerHTML = '<span aria-hidden="true">X</span>';
+    const cross = el("span", { textContent: "X" });
+    cross.setAttribute("aria-hidden", "true");
+    remove.append(cross);
 
     row.append(image, info, this.quantityButtons(item.qty), price, remove);
     return row;
   }
 
   quantityButtons(qty) {
-    const box = el("div", { className: "product-details__button button-count", role: "group" });
+    const box = el("div", { className: "button-count product-details__cart-counter", role: "group" });
     box.dataset.quantity = "";
     box.setAttribute("aria-label", "Quantity");
-    box.innerHTML =
-      '<button class="button-count__btn" type="button" data-quantity-minus aria-label="Decrease quantity">−</button>' +
-      '<output class="button-count__value" data-quantity-value aria-live="polite">' + qty + "</output>" +
-      '<button class="button-count__btn" type="button" data-quantity-plus aria-label="Increase quantity">+</button>';
-    box.querySelector("[data-quantity-minus]").disabled = qty <= 1;
+    const minus = el("button", { type: "button", className: "button-count__btn", textContent: "−", disabled: qty <= 1 });
+    minus.dataset.quantityMinus = "";
+    minus.setAttribute("aria-label", "Decrease quantity");
+
+    const value = el("output", { className: "button-count__value", textContent: String(Number(qty)) });
+    value.dataset.quantityValue = "";
+    value.setAttribute("aria-live", "polite");
+
+    const plus = el("button", { type: "button", className: "button-count__btn", textContent: "+" });
+    plus.dataset.quantityPlus = "";
+    plus.setAttribute("aria-label", "Increase quantity");
+
+    box.append(minus, value, plus);
     return box;
   }
 }
