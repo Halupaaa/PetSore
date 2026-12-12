@@ -28,6 +28,10 @@ export class ProductPage {
       const products = await this.service.getAll();
       this.product = products[0];
     }
+    if (!this.product) {
+      this.title.textContent = "Product not found";
+      return;
+    }
 
     this.render();
   }
@@ -41,8 +45,8 @@ export class ProductPage {
     withFallback(this.image);
 
     this.title.textContent = product.name;
-    this.composition.textContent = product.ingredients.composition;
-    this.notes.textContent = product.ingredients.notes;
+    this.composition.textContent = product.ingredients?.composition ?? "";
+    this.notes.textContent = product.ingredients?.notes ?? "";
 
     this.renderPacks();
     this.renderNutrition();
@@ -99,7 +103,7 @@ export class ProductPage {
   }
 
   renderNutrition() {
-    const rows = this.product.nutritionalValue;
+    const rows = this.product.nutritionalValue ?? [];
 
     this.nutrition.hidden = rows.length === 0;
     const fragment = document.createDocumentFragment();
@@ -118,6 +122,7 @@ export class ProductPage {
     const pack = this.selectedPack();
     if (pack) {
       this.cart.add(this.product.id, pack.size, Number(this.quantity.textContent));
+      window.location.href = "./cart.html";
     }
   }
 }

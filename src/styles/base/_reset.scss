@@ -1,5 +1,7 @@
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--color-surface);

@@ -4,36 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cart</title>
-  <link rel="icon" type="image/svg+xml" href="assets/nav/icon.svg" />
+  <link rel="icon" type="image/png" href="assets/nav/icon.png" />
   <link rel="stylesheet" href="/src/styles/main.scss" />
 </head>
 <body>
-<header class="cart__header"><%- include('partial/nav.html') %></header>
+<header class="nav"><%- include('partial/nav.html') %></header>
 <main class="cart__main" data-page="cart">
     <h1 class="cart__title mb-5">Your Cart</h1>
 
-    <div class="product-details__cart">
-        <div class="product-details__cart-items" data-cart-items></div>
-        <article class="product-details__cart-summary">
-            <h2 class="product-details__summary-title">Order Summary</h2>
-            <div class="product-details__summary-item">
-                <p class="product-details__summary-label">Subtotal</p>
-                <p class="product-details__summary-value" data-cart-subtotal>₴0</p>
+    <div class="cart__layout">
+        <div class="cart__items" data-cart-items></div>
+        <article class="cart__summary">
+            <h2 class="cart__summary-title">Order Summary</h2>
+            <div class="cart__summary-item">
+                <p class="cart__summary-label">Subtotal</p>
+                <p class="cart__summary-value" data-cart-subtotal>₴0</p>
             </div>
-            <div class="product-details__summary-item">
-                <p class="product-details__summary-label">Shipping</p>
-                <p class="product-details__summary-value" data-cart-shipping>₴0</p>
+            <div class="cart__summary-item">
+                <p class="cart__summary-label">Shipping</p>
+                <p class="cart__summary-value" data-cart-shipping>₴0</p>
             </div>
-            <hr class="product-details__divider">
-            <div class="product-details__summary-item">
-                <p class="product-details__summary-label product-details__summary-label--total">Total</p>
-                <p class="product-details__summary-value product-details__summary-value--total" data-cart-total>₴0</p>
+            <hr class="cart__divider">
+            <div class="cart__summary-item">
+                <p class="cart__summary-label cart__summary-label--total">Total</p>
+                <p class="cart__summary-value cart__summary-value--total" data-cart-total>₴0</p>
             </div>
-            <a href="#" class="button-primary product-details__buy" data-cart-buy>BUY</a>
+            <button type="button" class="button-primary cart__buy" data-cart-buy>BUY</button>
         </article>
     </div>
 </main>
-<footer class="product-details__footer"><%- include('partial/footer.html') %></footer>
+<footer class="footer"><%- include('partial/footer.html') %></footer>
   <script type="module" src="/src/js/main.js"></script>
 </body>
 </html>

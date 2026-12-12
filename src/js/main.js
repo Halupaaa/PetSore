@@ -12,5 +12,10 @@ initFilters();
 const pages = { catalog: CatalogPage, product: ProductPage, cart: CartPage };
 const root = document.querySelector("[data-page]");
 if (root && pages[root.dataset.page]) {
-  new pages[root.dataset.page](root).init();
+  new pages[root.dataset.page](root).init().catch((error) => {
+    console.error(error);
+    const message = document.createElement("p");
+    message.textContent = "Failed to load data. Please try again later.";
+    root.prepend(message);
+  });
 }

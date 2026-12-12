@@ -27,11 +27,14 @@ export class CatalogPage {
       if (event.detail === "restore") {
         return;
       }
-      if (event.target.type === "number" && event.type === "input") {
-        updateSoon();
-      } else {
-        this.update(false);
+      const isNumber = event.target.type === "number";
+      if (event.type === "input") {
+        if (isNumber) {
+          updateSoon();
+        }
+        return;
       }
+      this.update(false);
     };
     this.form.addEventListener("change", onForm);
     this.form.addEventListener("input", onForm);
@@ -51,9 +54,9 @@ export class CatalogPage {
       name: query.get("name") || "",
       pets: query.getAll("pet"),
       foods: query.getAll("food"),
-      min: Number(query.get("min")) || 0,
-      max: Number(query.get("max")) || 0,
-      page: Number(query.get("page")) || 1
+      min: Math.max(0, Number(query.get("min")) || 0),
+      max: Math.max(0, Number(query.get("max")) || 0),
+      page: Math.max(1, Math.floor(Number(query.get("page")) || 1))
     };
   }
 
@@ -132,6 +135,7 @@ export class CatalogPage {
     this.params.page = this.paginator.page;
     this.saveUrl(false);
     this.render();
+    qs(".catalog__items").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   saveUrl(replace) {

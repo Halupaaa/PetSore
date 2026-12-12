@@ -26,9 +26,10 @@ export class ListView {
     const price = el("p", { className: "catalog__item-price", textContent: formatPrice(product.basePrice) });
     const link = el("a", {
       className: "catalog__item-button button-secondary",
-      href: "./product-details.html?id=" + product.id,
+      href: "./product-details.html?id=" + encodeURIComponent(product.id),
       textContent: "Details"
     });
+    link.setAttribute("aria-label", "Details: " + product.shortName);
     const details = el("div", { className: "catalog__item-details" });
     details.append(price, link);
 

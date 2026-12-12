@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product details</title>
-  <link rel="icon" type="image/svg+xml" href="assets/nav/icon.svg" />
+  <link rel="icon" type="image/png" href="assets/nav/icon.png" />
   <link rel="stylesheet" href="/src/styles/main.scss" />
 </head>
 <body>
-<header class="product-details__header"><%- include('partial/nav.html') %></header>
+<header class="nav"><%- include('partial/nav.html') %></header>
 <main class="product-details__main" data-page="product">
     <div class="product-details__container row">
         <div class="col-12 col-md-6 anim-slide">
@@ -25,7 +25,7 @@
                     <output class="button-count__value" data-quantity-value aria-live="polite">1</output>
                     <button class="button-count__btn" type="button" data-quantity-plus aria-label="Increase quantity">+</button>
                 </div>
-                <a href="./cart.html" class="button-primary product-details__add" data-add-to-cart>Add to cart</a>
+                <button type="button" class="button-primary product-details__add" data-add-to-cart>Add to cart</button>
             </div>
         </div>
     </div>
@@ -43,7 +43,7 @@
         </div>
     </div>
 </main>
-<footer class="product-details__footer"><%- include('partial/footer.html') %></footer>
+<footer class="footer"><%- include('partial/footer.html') %></footer>
   <script type="module" src="/src/js/main.js"></script>
 </body>
 </html>

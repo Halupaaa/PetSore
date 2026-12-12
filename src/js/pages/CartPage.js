@@ -94,22 +94,22 @@ export class CartPage {
   }
 
   row(item, product, pack) {
-    const row = el("article", { className: "product-details__cart-item" });
+    const row = el("article", { className: "cart__item" });
     row.dataset.cartItem = "";
     row.dataset.id = item.id;
     row.dataset.size = item.size;
 
-    const image = withFallback(el("img", { className: "product-details__cart-image", src: imageUrl(product.image), alt: product.name }));
+    const image = withFallback(el("img", { className: "cart__image", src: imageUrl(product.image), alt: product.name }));
 
-    const info = el("div", { className: "product-details__cart-item-info" });
+    const info = el("div", { className: "cart__info" });
     info.append(
-      el("h2", { className: "product-details__cart-title", textContent: product.name }),
-      el("p", { className: "product-details__size", textContent: "Size: " + item.size })
+      el("h2", { className: "cart__item-title", textContent: product.name }),
+      el("p", { className: "cart__size", textContent: "Size: " + item.size })
     );
 
-    const price = el("p", { className: "product-details__cart-price", textContent: formatPrice(pack.price * item.qty) });
+    const price = el("p", { className: "cart__price", textContent: formatPrice(pack.price * item.qty) });
 
-    const remove = el("button", { type: "button", className: "button-secondary product-details__remove" });
+    const remove = el("button", { type: "button", className: "button-secondary cart__remove" });
     remove.dataset.cartRemove = "";
     remove.setAttribute("aria-label", "Remove " + product.name + " from cart");
     const cross = el("span", { textContent: "X" });
@@ -121,7 +121,7 @@ export class CartPage {
   }
 
   quantityButtons(qty) {
-    const box = el("div", { className: "button-count product-details__cart-counter", role: "group" });
+    const box = el("div", { className: "button-count cart__counter", role: "group" });
     box.dataset.quantity = "";
     box.setAttribute("aria-label", "Quantity");
     const minus = el("button", { type: "button", className: "button-count__btn", textContent: "−", disabled: qty <= 1 });

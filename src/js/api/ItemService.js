@@ -35,7 +35,7 @@ export class ItemService {
   }
 
   hasFoodType(item, foods) {
-    for (const type of item.foodType) {
+    for (const type of item.foodType ?? []) {
       if (foods.includes(type)) {
         return true;
       }
@@ -48,6 +48,9 @@ export class ItemService {
     const text = params.name.toLowerCase();
     const max = params.max || Infinity;
 
+    const wantGrainFree = params.foods.includes("Grain-free");
+    const types = params.foods.filter((food) => food !== "Grain-free");
+
     const result = [];
     for (const item of this.items || []) {
       if (!item.name.toLowerCase().includes(text)) {
@@ -56,7 +59,10 @@ export class ItemService {
       if (params.pets.length > 0 && !params.pets.includes(item.petType)) {
         continue;
       }
-      if (params.foods.length > 0 && !this.hasFoodType(item, params.foods)) {
+      if (wantGrainFree && !this.hasFoodType(item, ["Grain-free"])) {
+        continue;
+      }
+      if (types.length > 0 && !this.hasFoodType(item, types)) {
         continue;
       }
       if (item.basePrice < params.min || item.basePrice > max) {

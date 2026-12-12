@@ -8,9 +8,9 @@ export class Paginator {
     this.page = 1;
 
     container.addEventListener("click", (event) => {
-      const page = event.target.dataset.page;
-      if (page) {
-        this.page = Number(page);
+      const button = event.target.closest("[data-page]");
+      if (button) {
+        this.page = Number(button.dataset.page);
         this.onChange();
       }
     });
@@ -41,10 +41,20 @@ export class Paginator {
     this.container.replaceChildren(fragment);
   }
 
+  label(text) {
+    if (text === "‹") {
+      return "Previous page";
+    }
+    if (text === "›") {
+      return "Next page";
+    }
+    return "Page " + text;
+  }
+
   button(text, page, disabled) {
     const button = el("button", { type: "button", className: "catalog__page", textContent: text, disabled });
     button.dataset.page = page;
-    button.setAttribute("aria-label", "Page " + text);
+    button.setAttribute("aria-label", this.label(text));
     if (text === String(this.page)) {
       button.setAttribute("aria-current", "page");
     }

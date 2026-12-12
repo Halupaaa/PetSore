@@ -1,7 +1,5 @@
 
-.footer,
-.catalog__footer,
-.product-details__footer {
+.footer {
   padding: 40px 16px 24px;
   background: var(--color-accent-dark);
   color: var(--color-surface);
@@ -41,7 +39,8 @@
 
 .footer__column {
   @include flex(column, flex-start, stretch, 12px);
-  white-space: nowrap;
+  min-width: 0;
+  @include large-screens { white-space: nowrap; }
 }
 .footer__column-title {
   margin: 0 0 4px;

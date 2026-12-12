@@ -1,5 +1,5 @@
 
-.nav, .catalog__header, .product-details__header, .cart__header {
+.nav {
   @include flex(row, space-between, center, 16px);
   flex-wrap: wrap;
   min-height: 80px;
@@ -70,7 +70,8 @@
   font-size: rem($m-body);
 
   &::placeholder { color: $text-muted; }
-  &:focus, &:focus-visible { outline: none; }
+  &:focus { outline: none; }
+  &:focus-visible { outline: 2px solid $accent-dark; outline-offset: 2px; }
 }
 
 .nav__search,.nav__cart {
