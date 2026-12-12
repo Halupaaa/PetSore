@@ -1,4 +1,4 @@
-import { el, qsa, withFallback, formatPrice } from "../core/utils.js";
+import { el, qsa, imageUrl, withFallback, formatPrice } from "../core/utils.js";
 
 export class ListView {
   constructor(container) {
@@ -19,7 +19,7 @@ export class ListView {
   }
 
   card(product) {
-    const image = withFallback(el("img", { className: "catalog__item-image", src: product.image, alt: product.name, loading: "lazy", decoding: "async" }));
+    const image = withFallback(el("img", { className: "catalog__item-image", src: imageUrl(product.image), alt: product.name, loading: "lazy", decoding: "async" }));
 
     const price = el("p", { className: "catalog__item-price", textContent: formatPrice(product.basePrice) });
     const link = el("a", {

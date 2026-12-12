@@ -1,6 +1,6 @@
 import { ItemService } from "../api/ItemService.js";
 import { CartStore } from "../core/CartStore.js";
-import { el, qs, withFallback, formatPrice } from "../core/utils.js";
+import { el, qs, imageUrl, withFallback, formatPrice } from "../core/utils.js";
 
 const SHIPPING = 85;
 
@@ -98,7 +98,7 @@ export class CartPage {
     row.dataset.id = item.id;
     row.dataset.size = item.size;
 
-    const image = withFallback(el("img", { className: "product-details__image", src: product.image, alt: product.name }));
+    const image = withFallback(el("img", { className: "product-details__image", src: imageUrl(product.image), alt: product.name }));
 
     const info = el("div", { className: "product-details__cart-item-info" });
     info.append(

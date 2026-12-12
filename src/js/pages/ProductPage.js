@@ -1,6 +1,6 @@
 import { ItemService } from "../api/ItemService.js";
 import { CartStore } from "../core/CartStore.js";
-import { el, qs, withFallback, formatPrice } from "../core/utils.js";
+import { el, qs, imageUrl, withFallback, formatPrice } from "../core/utils.js";
 
 export class ProductPage {
   constructor(root) {
@@ -37,7 +37,7 @@ export class ProductPage {
     document.title = product.shortName;
 
     this.image.alt = product.name;
-    this.image.src = product.image;
+    this.image.src = imageUrl(product.image);
     withFallback(this.image);
 
     this.title.textContent = product.name;
