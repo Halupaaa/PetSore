@@ -1,4 +1,70 @@
-// _footer.scss
-@use "../abstracts/mixins" as *;
 
-.u-footer { @include container(); padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; }
+.footer,
+.catalog__footer,
+.product-details__footer {
+  padding: 40px 16px 24px;
+  background: var(--color-accent-dark);
+  color: var(--color-surface);
+  @include large-screens { padding: 40px $page-padding 24px; }
+  @include extra-large-screens { padding-inline: $page-padding-wide; }
+}
+
+.footer__container { padding-inline: 0; max-width: 1440px; }
+
+.footer__content {
+  @include flex(column, space-between, flex-start, 32px);
+  @include large-screens { flex-direction: row; }
+}
+
+.footer__content .footer__content {
+  @include grid(2, 32px 24px);
+  align-items: start;
+  width: 100%;
+  @include large-screens { @include flex(row, flex-start, stretch, 48px); width: auto; margin-right: 32px; }
+  @include extra-large-screens { gap: 144px; margin-right: 56px; }
+}
+.footer__content .footer__content > .footer__column:last-child {
+  grid-column: 1 / -1;
+  @include large-screens { grid-column: auto; }
+}
+
+.footer__logo-title {
+  margin: 0;
+  font-size: em($h2 - 8px);
+  line-height: 1.2;
+  color: $accent;
+}
+.footer__logo-text { 
+  margin: 12px 0 0; 
+  font-size: em($body); 
+}
+
+.footer__column {
+  @include flex(column, flex-start, stretch, 12px);
+  white-space: nowrap;
+}
+.footer__column-title {
+  margin: 0 0 4px;
+  font-size: em($m-h3);
+  line-height: 1.2;
+  color: $accent;
+}
+.footer__column-text {
+  margin: 0;
+  font-size: em($m-body);
+  font-weight: bold;
+  line-height: 1.4;
+  @include large-screens { font-size: em($label); }
+}
+a.footer__column-text:hover { color: $accent; }
+
+.footer__copyright {
+  margin: 40px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid color-mix($surface, $accent-dark, 12%);
+  text-align: center;
+  font-size: em($label);
+  font-weight: bold;
+  color: $surface-light;
+  @include large-screens { margin-top: 24px; }
+}

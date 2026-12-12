@@ -1,209 +1,495 @@
 {
-  "categories": [
-    {
-      "id": "dog",
-      "slug": "dog",
-      "title": "Dogs",
-      "description": "Premium balanced food and treats for dogs of all breeds and ages"
-    },
-    {
-      "id": "cat",
-      "slug": "cat",
-      "title": "Cats",
-      "description": "Wholesome wet and dry meals tailored for feline nutrition"
-    },
-    {
-      "id": "bird",
-      "slug": "bird",
-      "title": "Birds",
-      "description": "Natural grain mixes, seeds and vitamin supplements for birds"
-    },
-    {
-      "id": "rodent",
-      "slug": "rodent",
-      "title": "Rodents",
-      "description": "Herbal pellets, hay and nutritional blends for small pets"
-    }
-  ],
-  "foodTypes": [
-    { "id": "all", "title": "All Food" },
-    { "id": "dry", "title": "Dry Food" },
-    { "id": "wet", "title": "Wet Food" }
-  ],
   "products": [
     {
-      "id": "prod-lamb-rice-3kg",
-      "title": "Lamb & Rice Adult, 3 kg",
-      "slug": "lamb-and-rice-adult-3kg",
-      "categoryId": "dog",
-      "petType": "dog",
-      "foodType": "dry",
-      "price": 620,
-      "currency": "UAH",
-      "weightKg": 3.0,
-      "rating": 4.8,
-      "inStock": true,
-      "images": {
-        "preview": "./assets/images/products/lamb-rice-3kg.webp",
-        "full": "./assets/images/products/lamb-rice-3kg-full.webp"
+      "id": "brit-premium-by-nature-adult-l",
+      "name": "Brit Premium by Nature Adult L Chicken Dry Dog Food",
+      "shortName": "Brit Premium Adult L, 3 kg",
+      "petType": "Dogs",
+      "foodType": ["Dry food"],
+      "basePrice": 699,
+      "image": "assets/catalog/dog/brit-premium-by-nature-adult-l.jpg",
+      "defaultPackSize": "3 kg",
+      "packs": [
+        { "size": "3 kg", "price": 699, "inStock": true },
+        { "size": "8 kg", "price": 1469, "inStock": true },
+        { "size": "15 kg", "price": 2799, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Chicken 45% (dehydrated 25%, deboned 20%), oats, wheat, chicken fat (preserved with mixed tocopherols), corn, dried apples, salmon oil (2%), hydrolyzed chicken liver, brewer's yeast, collagen, crustacean shells (source of glucosamine, 210 mg/kg), cartilage (source of chondroitin, 150 mg/kg), herbs and fruits (cloves, citrus, rosemary, curcuma, 120 mg/kg), mannan-oligosaccharides (120 mg/kg), fructo-oligosaccharides (90 mg/kg), Mojave yucca (90 mg/kg), dried chamomile (80 mg/kg), green-lipped mussels (source of glycosaminoglycans, 50 mg/kg), dried blueberries (50 mg/kg).",
+        "notes": "GMO-free formula. Enriched with chondroprotectors and antioxidants; suitable for adult dogs of large breeds (25–45 kg)."
       },
-      "details": {
-        "flavor": "Lamb & Rice",
-        "lifeStage": "Adult",
-        "description": "Hypoallergenic dry dog food formulated for adult dogs with sensitive digestion.",
-        "ingredients": ["Lamb meal (28%)", "Rice (25%)", "Poultry fat", "Dried beet pulp", "Minerals"],
-        "nutritionFacts": {
-          "protein": "24%",
-          "fat": "14%",
-          "fiber": "2.8%",
-          "ash": "7.5%"
-        }
-      }
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "27%" },
+        { "label": "Crude fat", "value": "14%" },
+        { "label": "Crude fiber", "value": "2%" },
+        { "label": "Moisture", "value": "10%" },
+        { "label": "Ash", "value": "7%" },
+        { "label": "Omega-3", "value": "0.2%" }
+      ]
     },
     {
-      "id": "prod-chicken-dry-10kg",
-      "title": "Chicken Dry Food, 10 kg",
-      "slug": "chicken-dry-food-10kg",
-      "categoryId": "dog",
-      "petType": "dog",
-      "foodType": "dry",
-      "price": 1240,
-      "currency": "UAH",
-      "weightKg": 10.0,
-      "rating": 4.7,
-      "inStock": true,
-      "images": {
-        "preview": "./assets/images/products/chicken-dry-10kg.webp",
-        "full": "./assets/images/products/chicken-dry-10kg-full.webp"
+      "id": "wanpy-sweet-potato-slices",
+      "name": "Wanpy Sweet Potato Slices Dog Treats",
+      "shortName": "Wanpy Sweet Potato Slices, 100 g",
+      "petType": "Dogs",
+      "foodType": ["Treats", "Grain-free"],
+      "basePrice": 145,
+      "image": "assets/catalog/dog/wanpy-sweet-potato-slices.jpg",
+      "defaultPackSize": "100 g",
+      "packs": [
+        { "size": "100 g", "price": 145, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Sweet potato (100%).",
+        "notes": "Low-fat baked natural treat without animal protein. Suitable for adult dogs of all breeds and puppies over 3 months of age."
       },
-      "details": {
-        "flavor": "Chicken",
-        "lifeStage": "Adult",
-        "description": "Complete economy-size dry food providing everyday energy and optimal vitality for active dogs.",
-        "ingredients": ["Chicken meal (32%)", "Whole corn", "Wheat", "Animal fats", "Vitamins A and D3"],
-        "nutritionFacts": {
-          "protein": "26%",
-          "fat": "15%",
-          "fiber": "3.0%",
-          "ash": "6.8%"
-        }
-      }
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "1.0%" },
+        { "label": "Crude fat", "value": "0.1%" },
+        { "label": "Crude fiber", "value": "5.0%" },
+        { "label": "Ash", "value": "3.5%" },
+        { "label": "Moisture", "value": "15.0%" }
+      ]
     },
     {
-      "id": "prod-grain-free-salmon-12kg",
-      "title": "Grain-Free Salmon, 12 kg",
-      "slug": "grain-free-salmon-12kg",
-      "categoryId": "dog",
-      "petType": "dog",
-      "foodType": "dry",
-      "price": 1480,
-      "currency": "UAH",
-      "weightKg": 12.0,
-      "rating": 4.9,
-      "inStock": true,
-      "images": {
-        "preview": "./assets/images/products/grain-free-salmon-12kg.webp",
-        "full": "./assets/images/products/grain-free-salmon-12kg-full.webp"
+      "id": "fitmin-dog-for-life-puppy",
+      "name": "Fitmin Dog For Life Puppy Dry Dog Food",
+      "shortName": "Fitmin For Life Puppy, 2.5 kg",
+      "petType": "Dogs",
+      "foodType": ["Dry food"],
+      "basePrice": 916,
+      "image": "assets/catalog/dog/fitmin-dog-for-life-puppy.png",
+      "defaultPackSize": "2.5 kg",
+      "packs": [
+        { "size": "2.5 kg", "price": 916, "inStock": true },
+        { "size": "12 kg", "price": 3445, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Meat (dried poultry meat 27%, fresh chicken, pork, beef 25%, hydrolyzed pork liver 3.5%), poultry fat 11%, rice, wheat flour, wheat bran, corn, wheat fiber, brewer's yeast 2.5%, dried apples 1.5%, cold-pressed Norwegian salmon oil 0.4%, chicory root 0.1%, yucca 0.05%.",
+        "notes": "Contains 75% animal protein and fresh meat technology. Suitable for puppies of all breeds from 1 month of age."
       },
-      "details": {
-        "flavor": "Salmon",
-        "lifeStage": "Adult",
-        "description": "Grain-free premium formula with wild Atlantic salmon rich in natural Omega-3 fatty acids for skin and coat health.",
-        "ingredients": ["Fresh salmon (30%)", "Potato flakes", "Peas", "Salmon oil", "Dried apples"],
-        "nutritionFacts": {
-          "protein": "28%",
-          "fat": "16%",
-          "fiber": "2.5%",
-          "ash": "7.0%"
-        }
-      }
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "30%" },
+        { "label": "Crude fat", "value": "18%" },
+        { "label": "Crude fiber", "value": "2.9%" },
+        { "label": "Ash", "value": "7.4%" },
+        { "label": "Calcium", "value": "1.4%" },
+        { "label": "Phosphorus", "value": "1%" }
+      ]
     },
     {
-      "id": "prod-senior-light-3kg",
-      "title": "Senior Light Formula, 3 kg",
-      "slug": "senior-light-formula-3kg",
-      "categoryId": "dog",
-      "petType": "dog",
-      "foodType": "dry",
-      "price": 560,
-      "currency": "UAH",
-      "weightKg": 3.0,
-      "rating": 4.6,
-      "inStock": true,
-      "images": {
-        "preview": "./assets/images/products/senior-light-3kg.webp",
-        "full": "./assets/images/products/senior-light-3kg-full.webp"
+      "id": "fitmin-dog-for-life-duck-turkey",
+      "name": "Fitmin Dog For Life Duck & Turkey Dry Dog Food",
+      "shortName": "Fitmin Duck & Turkey, 2.5 kg",
+      "petType": "Dogs",
+      "foodType": ["Dry food"],
+      "basePrice": 1185,
+      "image": "assets/catalog/dog/fitmin-dog-for-life-duck-turkey.png",
+      "defaultPackSize": "2.5 kg",
+      "packs": [
+        { "size": "2.5 kg", "price": 1185, "inStock": true },
+        { "size": "12 kg", "price": 3786, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Meat (fresh chicken meat 15%, dried turkey meat 11%, dried duck meat 9%, dried poultry meat 5%, hydrolyzed pork liver 3%), white rice 25%, broken rice 25%, cold-pressed Norwegian salmon oil, minerals, brewer's yeast, chicory root 0.01%, yucca 0.005%.",
+        "notes": "Contains 78% animal protein with fresh deboned meat technology. Suitable for adult dogs of all breeds."
       },
-      "details": {
-        "flavor": "Turkey & Oats",
-        "lifeStage": "Senior (7+ years)",
-        "description": "Low-calorie nutritional diet enriched with glucosamine and chondroitin to support aging joints and weight control.",
-        "ingredients": ["Dehydrated turkey (24%)", "Oat flour", "Barley", "Hydrolyzed cartilage", "Flaxseed"],
-        "nutritionFacts": {
-          "protein": "21%",
-          "fat": "9%",
-          "fiber": "5.5%",
-          "ash": "6.0%"
-        }
-      }
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "22%" },
+        { "label": "Crude fat", "value": "14%" },
+        { "label": "Crude fiber", "value": "2%" },
+        { "label": "Ash", "value": "6.5%" },
+        { "label": "Calcium", "value": "1.4%" },
+        { "label": "Phosphorus", "value": "0.9%" }
+      ]
     },
     {
-      "id": "prod-beef-wet-12x400g",
-      "title": "Beef Wet Food, 12 × 400 g",
-      "slug": "beef-wet-food-12x400g",
-      "categoryId": "dog",
-      "petType": "dog",
-      "foodType": "wet",
-      "price": 480,
-      "currency": "UAH",
-      "weightKg": 4.8,
-      "rating": 4.9,
-      "inStock": true,
-      "images": {
-        "preview": "./assets/images/products/beef-wet-400g.webp",
-        "full": "./assets/images/products/beef-wet-400g-full.webp"
+      "id": "fitmin-dog-for-life-adult-mini",
+      "name": "Fitmin Dog For Life Adult Mini Dry Dog Food",
+      "shortName": "Fitmin Adult Mini, 2.5 kg",
+      "petType": "Dogs",
+      "foodType": ["Dry food"],
+      "basePrice": 877,
+      "image": "assets/catalog/dog/fitmin-dog-for-life-adult-mini.png",
+      "defaultPackSize": "2.5 kg",
+      "packs": [
+        { "size": "2.5 kg", "price": 877, "inStock": true },
+        { "size": "12 kg", "price": 3215, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Meat (fresh chicken, pork, beef 30%, dried poultry meat 21%, hydrolyzed pork liver 3.5%), wheat, wheat flour, poultry fat, rice, wheat bran, dried beet pulp 1%, dried apples 0.5%, brewer's yeast, natural fiber, minerals, chicory root 0.01%, yucca 0.005%.",
+        "notes": "Contains 71% animal protein with fresh deboned meat technology. Suitable for adult dogs of small and miniature breeds."
       },
-      "details": {
-        "flavor": "Beef",
-        "lifeStage": "Adult / All stages",
-        "description": "Multi-pack of 12 canned meat pates made from tender natural beef cuts in savory broth.",
-        "ingredients": ["Beef cuts and tripe (65%)", "Meat broth (28%)", "Carrots", "Minerals", "Thistle oil"],
-        "nutritionFacts": {
-          "protein": "11.2%",
-          "fat": "6.8%",
-          "fiber": "0.5%",
-          "ash": "2.1%"
-        }
-      }
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "26%" },
+        { "label": "Crude fat", "value": "16.5%" },
+        { "label": "Crude fiber", "value": "3%" },
+        { "label": "Ash", "value": "6.3%" },
+        { "label": "Calcium", "value": "1.2%" },
+        { "label": "Phosphorus", "value": "0.85%" }
+      ]
     },
     {
-      "id": "prod-puppy-starter-1-5kg",
-      "title": "Puppy Starter Mix, 1.5 kg",
-      "slug": "puppy-starter-mix-1-5kg",
-      "categoryId": "dog",
-      "petType": "dog",
-      "foodType": "dry",
-      "price": 340,
-      "currency": "UAH",
-      "weightKg": 1.5,
-      "rating": 4.9,
-      "inStock": true,
-      "images": {
-        "preview": "./assets/images/products/puppy-starter-1-5kg.webp",
-        "full": "./assets/images/products/puppy-starter-1-5kg-full.webp"
+      "id": "royal-canin-sterilised-37",
+      "name": "Royal Canin Sterilised 37 Poultry Dry Cat Food",
+      "shortName": "Royal Canin Sterilised, 2 kg",
+      "petType": "Cats",
+      "foodType": ["Dry food"],
+      "basePrice": 888,
+      "image": "assets/catalog/cat/royal-canin-sterilised-37.jpg",
+      "defaultPackSize": "2 kg",
+      "packs": [
+        { "size": "400 g", "price": 225, "inStock": true },
+        { "size": "2 kg", "price": 888, "inStock": true },
+        { "size": "4 kg", "price": 1815, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Dehydrated poultry protein, corn, vegetable protein isolate, vegetable fibers, animal fats, hydrolyzed animal proteins, rice, wheat, beet pulp, corn gluten, yeasts and parts thereof, minerals, fish oil, fructo-oligosaccharides, soya oil.",
+        "notes": "Enriched with L-carnitine for healthy fat metabolism and balanced minerals for urinary tract health. Suitable for sterilized adult cats from 12 months to 7 years of age."
       },
-      "details": {
-        "flavor": "Chicken & Milk",
-        "lifeStage": "Puppy (4–12 weeks)",
-        "description": "Soft rehydratable kibble designed specifically for puppies transitioning from mother's milk to solid nutrition.",
-        "ingredients": ["Poultry protein (35%)", "Rice", "Animal fat", "Dried colostrum milk powder", "Fish oil"],
-        "nutritionFacts": {
-          "protein": "30%",
-          "fat": "20%",
-          "fiber": "1.8%",
-          "ash": "7.2%"
-        }
-      }
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "37%" },
+        { "label": "Crude fat", "value": "12%" },
+        { "label": "Crude fiber", "value": "6.2%" },
+        { "label": "Ash", "value": "8.2%" }
+      ]
+    },
+    {
+      "id": "royal-canin-kitten",
+      "name": "Royal Canin Kitten Poultry Dry Cat Food",
+      "shortName": "Royal Canin Kitten, 400 g",
+      "petType": "Cats",
+      "foodType": ["Dry food"],
+      "basePrice": 200,
+      "image": "assets/catalog/cat/royal-canin-kitten.jpg",
+      "defaultPackSize": "400 g",
+      "packs": [
+        { "size": "400 g", "price": 200, "inStock": true },
+        { "size": "1.2 kg", "price": 705, "inStock": false },
+        { "size": "2 kg", "price": 908, "inStock": true },
+        { "size": "4 kg", "price": 2050, "inStock": false },
+        { "size": "10 kg", "price": 4038, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Dehydrated poultry protein, rice, wheat gluten (L.I.P.), animal fats, corn flour, hydrolyzed animal proteins, yeast products, beet pulp, vegetable fibers, soya oil, minerals, fish oil, fructo-oligosaccharides, hydrolyzed yeast (source of mannan-oligosaccharides and beta-glucans) (0.29%), Schizochytrium sp. algae oil (source of DHA), marigold meal.",
+        "notes": "Formulated with highly digestible L.I.P. proteins, DHA, and prebiotics to support immune and digestive health. Suitable for kittens up to 12 months of age."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "36%" },
+        { "label": "Crude fat", "value": "18%" },
+        { "label": "Crude fiber", "value": "2.3%" },
+        { "label": "Moisture", "value": "5.5%" },
+        { "label": "Ash", "value": "7.8%" }
+      ]
+    },
+    {
+      "id": "brit-care-cat-grain-free-sterilized-weight-control",
+      "name": "Brit Care Cat Grain-Free Sterilized Weight Control Duck & Turkey Dry Cat Food",
+      "shortName": "Brit Care Sterilized Weight Control, 2 kg",
+      "petType": "Cats",
+      "foodType": ["Dry food", "Grain-free"],
+      "basePrice": 1099,
+      "image": "assets/catalog/cat/brit-care-cat-grain-free-sterilized-weight-control.jpg",
+      "defaultPackSize": "2 kg",
+      "packs": [
+        { "size": "400 g", "price": 289, "inStock": true },
+        { "size": "2 kg", "price": 1099, "inStock": true },
+        { "size": "4 kg", "price": 2198, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Fresh duck meat (26%), dehydrated turkey (26%), yellow peas (16%), chickpeas (10%), dried apples (7%), poultry fat (preserved with tocopherols, 4%), salmon oil (2%), hydrolyzed chicken liver (2%), psyllium husks and seeds (1%), brewer's yeast (2%), linseed (1%), dried nasturtium (0.5%), dried chamomile (0.5%), minerals, dried sea buckthorn (0.3%), dried cranberries (0.2%), fructo-oligosaccharides (0.015%), mannan-oligosaccharides (0.015%), Mojave yucca (0.008%), Lactobacillus acidophilus HA-122 inactivated (15x10^9 cells/kg).",
+        "notes": "Hypoallergenic grain-free formula without colorants, preservatives, GMO, or soy. Supports weight control and urinary tract health in adult sterilized cats."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "32.0%" },
+        { "label": "Crude fat", "value": "12.0%" },
+        { "label": "Crude fiber", "value": "4.0%" },
+        { "label": "Moisture", "value": "10.0%" },
+        { "label": "Ash", "value": "9.0%" },
+        { "label": "Omega-3", "value": "0.3%" }
+      ]
+    },
+    {
+      "id": "brit-care-cat-grain-free-sterilized-sensitive",
+      "name": "Brit Care Cat Grain-Free Sterilized Sensitive Rabbit Dry Cat Food",
+      "shortName": "Brit Care Sterilized Sensitive, 400 g",
+      "petType": "Cats",
+      "foodType": ["Dry food", "Grain-free"],
+      "basePrice": 299,
+      "image": "assets/catalog/cat/brit-care-cat-grain-free-sterilized-sensitive.jpg",
+      "defaultPackSize": "400 g",
+      "packs": [
+        { "size": "400 g", "price": 299, "inStock": true },
+        { "size": "2 kg", "price": 1099, "inStock": true },
+        { "size": "7 kg", "price": 3425, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Fresh rabbit meat (26%), dehydrated rabbit meat (26%), yellow peas (16%), chickpeas (10%), poultry fat (preserved with tocopherols, 6%), dried apples (6%), salmon oil (2%), hydrolyzed chicken liver (2%), brewer's yeast (2%), psyllium seeds (1%), linseed (1%), dried nasturtium (0.5%), dried chamomile (0.5%), minerals, dried sea buckthorn (0.3%), dried cranberries (0.2%), fructo-oligosaccharides (0.015%), mannan-oligosaccharides (0.015%), Mojave yucca (0.008%), Lactobacillus acidophilus HA-122 inactivated (15x10^9 cells/kg).",
+        "notes": "Hypoallergenic grain-free formula without colorants, preservatives, GMO, or soy. Supports sensitive digestion and urinary tract health in adult sterilized cats."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "31.0%" },
+        { "label": "Crude fat", "value": "13.0%" },
+        { "label": "Crude fiber", "value": "3.0%" },
+        { "label": "Moisture", "value": "10.0%" },
+        { "label": "Ash", "value": "8.8%" },
+        { "label": "Omega-3", "value": "0.4%" }
+      ]
+    },
+    {
+      "id": "optimeal-kitten-chicken",
+      "name": "OptiMeal Kitten Chicken Dry Cat Food",
+      "shortName": "OptiMeal Kitten Chicken, 700 g",
+      "petType": "Cats",
+      "foodType": ["Dry food"],
+      "basePrice": 337,
+      "image": "assets/catalog/cat/brit-care-cat-grain-free-sterilized-sensitive.jpg",
+      "defaultPackSize": "700 g",
+      "packs": [
+        { "size": "200 g", "price": 109, "inStock": true },
+        { "size": "200 g + 100 g", "price": 81, "inStock": false },
+        { "size": "700 g", "price": 337, "inStock": true },
+        { "size": "1.5 kg", "price": 690, "inStock": true },
+        { "size": "4 kg", "price": 1756, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Dehydrated chicken protein (min. 30%), rice, corn protein, chicken fat, corn, boneless chicken meat 5%, hydrolyzed animal protein 3.5%, barley, minerals, beet pulp, linseed 1.73%, brewer's yeast, salmon oil, egg powder, cranberries 0.2%, borage oil, beta-1,3/1,6-glucans 0.05%, Actigen (source of prebiotic mannan-oligosaccharides) 0.04%, marigold (source of lutein) 0.04%, burdock root, marshmallow root, chamomile flowers 0.03%, nettle 0.03%, thyme 0.015%.",
+        "notes": "Formulated with Immunity Support Mix, balanced calcium, phosphorus, and vitamin D3 for healthy kitten growth without artificial preservatives or colorants."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "40%" },
+        { "label": "Crude fat", "value": "18%" },
+        { "label": "Crude fiber", "value": "1.5%" },
+        { "label": "Ash", "value": "6.5%" },
+        { "label": "Calcium", "value": "1.1%" },
+        { "label": "Phosphorus", "value": "0.98%" }
+      ]
+    },
+    {
+      "id": "jr-farm-birds-parrot-feast",
+      "name": "JR Farm Birds Parrot-Feast Complete Parrot Food",
+      "shortName": "JR Farm Parrot-Feast, 1 kg",
+      "petType": "Birds",
+      "foodType": ["Dry food"],
+      "basePrice": 354,
+      "image": "assets/catalog/bird/jr-farm-birds-parrot-feast.jpg",
+      "defaultPackSize": "1 kg",
+      "packs": [
+        { "size": "1 kg", "price": 354, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Safflower seeds, La Plata millet 8.3%, dari, striped sunflower seeds, canary grass seed, corn, buckwheat, milo, wheat, paddy rice, manna millet, hulled oats, hemp seeds, mung beans, white sunflower seeds, derby oats, peas, rosehips, peeled pumpkin seeds, oyster shells 0.7%.",
+        "notes": "Natural GMO-free seed blend enriched with heat-treated oyster shells for balanced calcium and phosphorus. Free from artificial colors, flavors, and preservatives."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "13.3%" },
+        { "label": "Crude fat", "value": "12.2%" },
+        { "label": "Crude fiber", "value": "11.6%" },
+        { "label": "Ash", "value": "3.4%" },
+        { "label": "Calcium", "value": "2880 mg/kg" },
+        { "label": "Phosphorus", "value": "2245 mg/kg" }
+      ]
+    },
+    {
+      "id": "deli-nature-premium-budgies",
+      "name": "Deli Nature Premium Budgies Complete Budgerigar Food",
+      "shortName": "Deli Nature Premium Budgies, 1 kg",
+      "petType": "Birds",
+      "foodType": ["Dry food"],
+      "basePrice": 232,
+      "image": "assets/catalog/bird/deli-nature-premium-budgies.jpg",
+      "defaultPackSize": "1 kg",
+      "packs": [
+        { "size": "1 kg", "price": 232, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Yellow millet, canary seed, white millet, peeled oats, yellow sorghum, Japanese millet, red millet, hemp seed, niger seed.",
+        "notes": "Natural seed mix without artificial additives, tailored for the daily diet and plumage health of budgerigars."
+      },
+      "nutritionalValue": []
+    },
+    {
+      "id": "deli-nature-premium-large-parakeets",
+      "name": "Deli Nature Premium Large Parakeets Complete Parrot Food",
+      "shortName": "Deli Nature Large Parakeets, 1 kg",
+      "petType": "Birds",
+      "foodType": ["Dry food"],
+      "basePrice": 248,
+      "image": "assets/catalog/bird/deli-nature-premium-large-parakeets.jpg",
+      "defaultPackSize": "1 kg",
+      "packs": [
+        { "size": "1 kg", "price": 248, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Yellow millet, canary seed, safflower, white millet, striped sunflower seeds, buckwheat, hemp seed, cut oats, red sorghum, black seeds, white sunflower seeds, peeled oats, linseed, paddy rice.",
+        "notes": "Balanced Belgian seed mix made from natural ingredients without extra additives, suitable for medium and large parakeets."
+      },
+      "nutritionalValue": []
+    },
+    {
+      "id": "ptashka-fruit-menu",
+      "name": "Ptashka Fruit Menu Complete Food for Ornamental Birds",
+      "shortName": "Ptashka Fruit Menu, 600 g",
+      "petType": "Birds",
+      "foodType": ["Dry food"],
+      "basePrice": 75,
+      "image": "assets/catalog/bird/ptashka-fruit-menu.jpg",
+      "defaultPackSize": "600 g",
+      "packs": [
+        { "size": "600 g", "price": 75, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Yellow millet, red millet, oats, wheat, sunflower seeds, linseed, canary seeds, rapeseed, hemp seeds, raisins, peanuts.",
+        "notes": "Balanced daily grain and seed mix enriched with raisins and peanuts for all species of ornamental birds."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "min. 8.0%" },
+        { "label": "Crude fat", "value": "min. 2.5%" },
+        { "label": "Crude fiber", "value": "max. 20.0%" }
+      ]
+    },
+    {
+      "id": "ptashka-standard-menu",
+      "name": "Ptashka Standard Menu Complete Food for Ornamental Birds",
+      "shortName": "Ptashka Standard Menu, 600 g",
+      "petType": "Birds",
+      "foodType": ["Dry food"],
+      "basePrice": 74,
+      "image": "assets/catalog/bird/ptashka-standard-menu.jpg",
+      "defaultPackSize": "600 g",
+      "packs": [
+        { "size": "600 g", "price": 74, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Yellow millet, red millet, oats, wheat, sunflower seeds, linseed, canary seeds, rapeseed, hemp seeds.",
+        "notes": "Balanced daily 9-component grain and seed mix supporting vitality and bright natural plumage in all species of ornamental birds."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "min. 8.0%" },
+        { "label": "Crude fat", "value": "min. 2.5%" },
+        { "label": "Crude fiber", "value": "max. 20.0%" }
+      ]
+    },
+    {
+      "id": "vetiq-health-nibblots-carrot",
+      "name": "VetIQ Health Nibblots Carrot Rodent Treats",
+      "shortName": "VetIQ Nibblots Carrot, 30 g",
+      "petType": "Rodents",
+      "foodType": ["Treats"],
+      "basePrice": 123,
+      "image": "assets/catalog/rodent/vetiq-health-nibblots-carrot.jpg",
+      "defaultPackSize": "30 g",
+      "packs": [
+        { "size": "30 g", "price": 123, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Wheat flour, rapeseed oil, corn starch, wheat gluten, carrot powder, salt, natural carrot flavoring, ascorbyl palmitate, natural colorant, rosemary extract oil, vitamin E, vitamin A, vitamin D3.",
+        "notes": "Crispy treats with a soft fruit filling, rich in Omega-3, Omega-6, and vitamins A, D3, and E for skin and coat health. Free from artificial preservatives and colors; suitable for mice, rats, gerbils, rabbits, hamsters, and guinea pigs from 10 weeks of age."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "12.6%" },
+        { "label": "Crude fat", "value": "22.4%" },
+        { "label": "Crude fiber", "value": "3.0%" },
+        { "label": "Moisture", "value": "12.2%" },
+        { "label": "Ash", "value": "2.2%" }
+      ]
+    },
+    {
+      "id": "vetiq-health-nibblots-tropical",
+      "name": "VetIQ Health Nibblots Tropical Rodent Treats",
+      "shortName": "VetIQ Nibblots Tropical, 30 g",
+      "petType": "Rodents",
+      "foodType": ["Treats"],
+      "basePrice": 123,
+      "image": "assets/catalog/rodent/vetiq-health-nibblots-tropical.jpg",
+      "defaultPackSize": "30 g",
+      "packs": [
+        { "size": "30 g", "price": 123, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Wheat flour, rapeseed oil, corn starch, wheat gluten, pineapple powder, salt, glycerin, ascorbyl palmitate, rosemary extract oil, vitamin E, vitamin A, vitamin D3.",
+        "notes": "Crispy treats with a pineapple-flavored fruit filling, enriched with Omega-3, Omega-6, and vitamins A, D3, and E for skin and coat health. Free from artificial colors and preservatives; suitable for gerbils, rats, mice, rabbits, guinea pigs, and hamsters from 10 weeks of age."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "13.3%" },
+        { "label": "Crude fat", "value": "25.9%" },
+        { "label": "Crude fiber", "value": "1.8%" },
+        { "label": "Moisture", "value": "6.7%" },
+        { "label": "Ash", "value": "1.5%" }
+      ]
+    },
+    {
+      "id": "jr-farm-triple-roll",
+      "name": "JR Farm Triple-Roll Three-Flavor Rodent Treat",
+      "shortName": "JR Farm Triple-Roll, 160 g",
+      "petType": "Rodents",
+      "foodType": ["Treats"],
+      "basePrice": 529,
+      "image": "assets/catalog/rodent/jr-farm-triple-roll.jpg",
+      "defaultPackSize": "160 g",
+      "packs": [
+        { "size": "160 g", "price": 529, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Hardwood, filling (carrot 24.5%, marigold blossoms 21.7%, La Plata millet, pea starch, parsley 10.4%, wheat, manna millet).",
+        "notes": "Natural three-flavor treat separated by edible hardwood discs to support natural tooth wear and digestion. Includes 2 hooks for cage attachment."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "6.6%" },
+        { "label": "Crude fat", "value": "2.2%" },
+        { "label": "Crude fiber", "value": "29.1%" },
+        { "label": "Ash", "value": "4%" },
+        { "label": "Calcium", "value": "3080 mg/kg" },
+        { "label": "Phosphorus", "value": "1245 mg/kg" }
+      ]
+    },
+    {
+      "id": "jr-farm-grainless-carrot-drops",
+      "name": "JR Farm Grainless Carrot Drops Rodent Treats",
+      "shortName": "JR Farm Carrot Drops, 140 g",
+      "petType": "Rodents",
+      "foodType": ["Treats", "Grain-free"],
+      "basePrice": 166,
+      "image": "assets/catalog/rodent/jr-farm-grainless-carrot-drops.jpg",
+      "defaultPackSize": "140 g",
+      "packs": [
+        { "size": "140 g", "price": 166, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Peas, carrot 45%, starch.",
+        "notes": "Grain-free drops made without sugar or honey, rich in fiber and vitamins. Suitable as a supplementary treat for all rodent species."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "12.7%" },
+        { "label": "Crude fat", "value": "6.7%" },
+        { "label": "Crude fiber", "value": "4.1%" },
+        { "label": "Ash", "value": "3.0%" }
+      ]
+    },
+    {
+      "id": "jr-farm-grainless-health-vitamin-balls-spinach",
+      "name": "JR Farm Grainless Health Vitamin-Balls Spinach Rodent Treats",
+      "shortName": "JR Farm Vitamin-Balls Spinach, 150 g",
+      "petType": "Rodents",
+      "foodType": ["Treats", "Grain-free"],
+      "basePrice": 243,
+      "image": "assets/catalog/rodent/jr-farm-grainless-health-vitamin-balls-spinach.jpg",
+      "defaultPackSize": "150 g",
+      "packs": [
+        { "size": "150 g", "price": 243, "inStock": true }
+      ],
+      "ingredients": {
+        "composition": "Pea flakes, parsley, spinach 7%, grass seeds, canary grass seed, buckwheat, pea starch, carrots, hemp seeds, linseed, fennel seeds, black cumin seeds.",
+        "notes": "Grain-free vitamin snack balls enriched with spinach and herbs for balanced nutrition and overall rodent vitality."
+      },
+      "nutritionalValue": [
+        { "label": "Crude protein", "value": "18.0%" },
+        { "label": "Crude fat", "value": "4.1%" },
+        { "label": "Crude fiber", "value": "6.5%" },
+        { "label": "Ash", "value": "5.1%" },
+        { "label": "Calcium", "value": "3389 mg/kg" },
+        { "label": "Phosphorus", "value": "3465 mg/kg" }
+      ]
     }
   ]
 }

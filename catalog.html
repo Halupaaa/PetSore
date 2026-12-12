@@ -3,65 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catalog — Pet Store</title>
+  <title>Catalog</title>
+  <link rel="stylesheet" href="/src/styles/main.scss" />
 </head>
 <body>
   <header class="catalog__header"><%- include('partial/nav.html') %></header>
-<main class="catalog__main">
-    <h1 class="catalog__title">Dog Food</h1>
+<main class="catalog__main" data-page="catalog">
+    <h1 class="catalog__title mb-5">Products</h1>
     <div class="catalog__container">
-        <aside class="catalog__filters" aria-label="Filters">
+        <button class="catalog__filters-toggle button-secondary show-mobile" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+        <ul class="catalog__chips show-mobile" aria-label="Active filters"></ul>
+        <aside class="catalog__filters" id="filters" aria-label="Filters">
             <form class="catalog__filters-form">
-                <h2 class="catalog__filters-title">Filters</h2>
-                <hr>
+                <h2 class="catalog__filters-title hide-mobile">Filters</h2>
+                <hr class="hide-mobile">
                 <fieldset class="catalog__filters-group">
                     <legend class="catalog__filters-subtitle">Pet Type</legend>
-                    <label><input type="checkbox" name="pet" value="dogs" checked class="catalog__filters-checkbox"> Dogs</label>
-                    <label><input type="checkbox" name="pet" value="cats" checked class="catalog__filters-checkbox"> Cats</label>
-                    <label><input type="checkbox" name="pet" value="birds" checked class="catalog__filters-checkbox"> Birds</label>
-                    <label><input type="checkbox" name="pet" value="rodents" checked class="catalog__filters-checkbox"> Rodents</label>
+                    <label><input type="checkbox" name="pet" value="Dogs" class="catalog__filters-checkbox"> Dogs</label>
+                    <label><input type="checkbox" name="pet" value="Cats" class="catalog__filters-checkbox"> Cats</label>
+                    <label><input type="checkbox" name="pet" value="Birds" class="catalog__filters-checkbox"> Birds</label>
+                    <label><input type="checkbox" name="pet" value="Rodents" class="catalog__filters-checkbox"> Rodents</label>
                 </fieldset>
                 <hr>
                 <fieldset class="catalog__filters-group">
                     <legend class="catalog__filters-subtitle">Food Type</legend>
-                    <label><input type="checkbox" name="food" value="dry" checked class="catalog__filters-checkbox"> Dry food</label>
-                    <label><input type="checkbox" name="food" value="wet" checked class="catalog__filters-checkbox"> Wet food</label>
-                    <label><input type="checkbox" name="food" value="treats" checked class="catalog__filters-checkbox"> Treats</label>
-                    <label><input type="checkbox" name="food" value="grain-free" checked class="catalog__filters-checkbox"> Grain-free</label>
+                    <label><input type="checkbox" name="food" value="Dry food" class="catalog__filters-checkbox"> Dry food</label>
+                    <label><input type="checkbox" name="food" value="Wet food" class="catalog__filters-checkbox"> Wet food</label>
+                    <label><input type="checkbox" name="food" value="Treats" class="catalog__filters-checkbox"> Treats</label>
+                    <label><input type="checkbox" name="food" value="Grain-free" class="catalog__filters-checkbox"> Grain-free</label>
                 </fieldset>
                 <hr>
                 <fieldset class="catalog__filters-group">
                     <legend class="catalog__filters-subtitle">Price</legend>
-                    <label for="price">Price</label>
-                    <input type="range" id="price" name="price" min="0" max="3000" />
+                    <div class="price-fields">
+                        <label class="price-fields__field">From
+                            <input class="price-fields__input" type="number" name="price-min" min="0" step="10" inputmode="numeric" placeholder="0" />
+                        </label>
+                        <label class="price-fields__field">To
+                            <input class="price-fields__input" type="number" name="price-max" min="0" step="10" inputmode="numeric" placeholder="3000" />
+                        </label>
+                    </div>
                 </fieldset>
             </form>
         </aside>
-        <div class="catalog__items">
-            <article class="catalog__item">
-                <img class="catalog__item-image" src="assets\catalog\item-temp.svg" alt="temp item"/>
-                <h3 class="catalog__item-title">Lamb & Rice Adult, 3 kg</h3>
-                <div class="catalog__item-details">
-                    <p class="catalog__item-price">₴620</p>
-                    <a href="./product-details.html" class="catalog__item-button button-secondary">Details</a>
-                </div>
-            </article>
-            <article class="catalog__item">
-                <img class="catalog__item-image" src="assets\catalog\item-temp.svg" alt="temp item"/>
-                <h3 class="catalog__item-title">Chicken Dry Food, 10 kg</h3>
-                <div class="catalog__item-details">
-                    <p class="catalog__item-price">₴1,240</p>
-                    <a href="./product-details.html" class="catalog__item-button button-secondary">Details</a>
-                </div>
-            </article>
-            <article class="catalog__item">
-                <img class="catalog__item-image" src="assets\catalog\item-temp.svg" alt="temp item"/>
-                <h3 class="catalog__item-title">Grain-Free Salmon, 12 kg</h3>
-                <div class="catalog__item-details">
-                    <p class="catalog__item-price">₴1,480</p>
-                    <a href="./product-details.html" class="catalog__item-button button-secondary">Details</a>
-                </div>
-            </article>
+        <div class="catalog__results">
+            <div class="catalog__items">
+                <h2 class="visually-hidden">Products</h2>
+            </div>
+            <nav class="catalog__pagination" aria-label="Pagination" hidden></nav>
         </div>
     </div>
 </main>

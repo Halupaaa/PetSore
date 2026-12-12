@@ -3,60 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product details — Pet Store</title>
+  <title>Product details</title>
+  <link rel="stylesheet" href="/src/styles/main.scss" />
 </head>
 <body>
 <header class="product-details__header"><%- include('partial/nav.html') %></header>
-<main class="product-details__main">
-    <div class="product-details__container">
-        <img class="product-details__image" src="assets\catalog\item-temp.svg" alt="temp item"/>
-        <div class="product-details__info">
-            <h1 class="product-details__title">Grain-Free Chicken Dry Dog Food</h1>
-            <p class="product-details__price">₴1,240</p>
+<main class="product-details__main" data-page="product">
+    <div class="product-details__container row">
+        <div class="col-12 col-md-6 anim-slide">
+            <img class="product-details__image" alt="" data-product-image />
+        </div>
+        <div class="product-details__info col-12 col-md-6">
+            <h1 class="product-details__title" data-product-title>Loading…</h1>
+            <p class="product-details__price" data-product-price></p>
             <p class="product-details__pack-size">Pack size</p>
-            <div class="product-details__buttons">
-                <button class="product-details__button button-secondary">1.5 kg</button>
-                <button class="product-details__button button-secondary">3 kg</button>
-                <button class="product-details__button button-secondary">10 kg</button>
-            </div>
+            <div class="product-details__buttons" role="radiogroup" aria-label="Pack size" data-product-packs></div>
             <div class="product-details__quantity">
-                <button class="product-details__button button-count">+ 1 -</button>
-                <a href="./cart.html" class="product-details__button button-primary">Add to cart</a>
+                <div class="product-details__button button-count" data-quantity role="group" aria-label="Quantity">
+                    <button class="button-count__btn" type="button" data-quantity-minus aria-label="Decrease quantity">−</button>
+                    <output class="button-count__value" data-quantity-value aria-live="polite">1</output>
+                    <button class="button-count__btn" type="button" data-quantity-plus aria-label="Increase quantity">+</button>
+                </div>
+                <a href="./cart.html" class="product-details__button button-primary" data-add-to-cart>Add to cart</a>
             </div>
         </div>
     </div>
-    <div>
-        <div>
+    <div class="product-details__sections row">
+        <div class="product-details__text col-12 col-md-6">
             <h2 class="product-details__section-title">Ingredients</h2>
-            <p class="product-details__ingredients">Chicken meal (32%), brown rice, oat groats, chicken fat, dried beet pulp, flaxseed, dried egg, fish oil, chicory root, vitamins and minerals.</p>
-            <p class="product-details__description">No artificial colors, flavors or preservatives. Suitable for adult dogs of medium and large breeds from 12 months of age.</p>
+            <p class="product-details__ingredients" data-product-composition></p>
+            <p class="product-details__description" data-product-notes></p>
         </div>
-        <div class="product-details__nutritional-value">
+        <div class="col-12 col-md-6">
+        <div class="product-details__nutritional-value" data-product-nutrition>
             <h2 class="product-details__section-title">Nutritional value</h2>
-            <div class="product-details__nutritional-value-item">
-                <p class="product-details__nutritional-value-item-label">Crude protein</p>
-                <p class="product-details__nutritional-value-item-value">26%</p>
-            </div>
-            <div class="product-details__nutritional-value-item">
-                <p class="product-details__nutritional-value-item-label">Crude fat</p>
-                <p class="product-details__nutritional-value-item-value">14%</p>
-            </div>
-            <div class="product-details__nutritional-value-item">
-                <p class="product-details__nutritional-value-item-label">Crude fiber</p>
-                <p class="product-details__nutritional-value-item-value">3.5%</p>
-            </div>
-            <div class="product-details__nutritional-value-item">
-                <p class="product-details__nutritional-value-item-label">Moisture</p>
-                <p class="product-details__nutritional-value-item-value">9%</p>
-            </div>
-            <div class="product-details__nutritional-value-item">
-                <p class="product-details__nutritional-value-item-label">Ash</p>
-                <p class="product-details__nutritional-value-item-value">7%</p>
-            </div>
-            <div class="product-details__nutritional-value-item">
-                <p class="product-details__nutritional-value-item-label">Omega-3</p>
-                <p class="product-details__nutritional-value-item-value">0.6%</p>
-            </div>
+            <div data-product-nutrition-list></div>
+        </div>
         </div>
     </div>
 </main>

@@ -1,0 +1,26 @@
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.anim-appear { @include animate(appear); }
+.anim-fade   { @include animate(fade); }
+.anim-slide  { @include animate(slide); }
+
+.anim-delay-1 { animation-delay: .1s; }
+.anim-delay-2 { animation-delay: .2s; }
+.anim-delay-3 { animation-delay: .3s; }
+
+.anim-lift {
+  transition: transform $transition-base, box-shadow $transition-base;
+  &:hover { transform: translateY(-4px); }
+}

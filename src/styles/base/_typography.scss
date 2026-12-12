@@ -1,6 +1,27 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+h1, h2, h3 {
+  font-family: $font-heading;
+  font-weight: 400;
+  margin: 0;
+}
+
+h1 { font-size: em($m-h1); }
+h2 { font-size: em($m-h2); }
+h3 { font-size: em($m-h3); }
+
+p {
+  font-size: em($m-body);
+  line-height: 1.6;
+}
+
+label { font-size: em($m-label); font-weight: 600; }
+small { font-size: em($m-caption); }
+
+@include large-screens {
+  h1 { font-size: em($h1); }
+  h2 { font-size: em($h2); }
+  h3 { font-size: em($h3); }
+  p  { font-size: em($body); }
+  label { font-size: em($label); }
+  small { font-size: em($caption); }
+}

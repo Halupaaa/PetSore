@@ -1,6 +1,14 @@
-// _functions.scss
 @use "sass:math";
+@use "sass:color";
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+@function em($pixels, $context: 16px) {
+  @return math.div($pixels, $context) * 1em;
+}
+
+@function color-mix($color-a, $color-b, $weight: 50%) {
+  @return color.mix($color-a, $color-b, $weight);
+}
+
+@function col-width($columns: 12, $page-width: 100%, $gap: 1%) {
+  @return math.div($page-width - $gap * ($columns - 1), $columns);
 }

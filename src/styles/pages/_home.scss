@@ -1,23 +1,188 @@
-// _home.scss
-@use "../abstracts/mixins" as *;
 
-.home {
-  @include container();
-  padding-block: 24px;
+.main { display: block; }
 
-  &__title { margin-bottom: 16px; }
-  &__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    @include respond(md) { grid-template-columns: repeat(2, 1fr); }
-    @include respond(lg) { grid-template-columns: repeat(3, 1fr); }
+.hero {
+  position: relative;
+  @include flex(column);
+  background: $accent;
+}
+.hero picture { display: block; }
+.hero__banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 790 / 594;
+  object-fit: cover;
+  object-position: left;
+  margin-top: -32px;
+}
+
+.hero__content {
+  order: -1;
+  @include flex(column, flex-start, stretch, 24px);
+  padding: 32px 16px 24px;
+}
+.hero__title { margin: 0; font-size: em($m-h1); line-height: 1.2; color: $text; }
+.hero__description { margin: 0; font-size: em($m-body); line-height: 1.5; }
+.hero__button { width: 100%; height: 64px; font-size: em($m-body); }
+
+@include large-screens {
+  .hero { display: block; }
+  .hero__banner { aspect-ratio: auto; object-fit: fill; margin-top: 0; }
+  .hero__content {
+    position: absolute;
+    inset: 0 0 0 55%;
+    order: 0;
+    align-items: flex-start;
+    gap: 0;
+    padding: 6.7vw 4vw 0 0;
+  }
+  .hero__title {
+    margin-bottom: 3.7vw;
+    font-size: clamp(#{em($m-h1)}, 5vw, #{em($h1)});
+    line-height: 1.15;
+  }
+  .hero__description {
+    max-width: 31vw;
+    margin: 0 0 0.85vw 1.2vw;
+    font-size: clamp(#{em($m-label)}, 1.4vw, #{em($body)});
+  }
+  .hero__button {
+    width: 18vw;
+    height: 5.1vw;
+    line-height: normal;
+    min-height: 40px;
+    margin-left: 6vw;
+    font-size: clamp(#{em($m-label)}, 1.05vw, #{em($label)});
   }
 }
 
-.card {
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 8px;
-  background: rgba(255,255,255,.02);
+.benefits {
+  @include flex(column, flex-start, stretch, 32px);
+  padding: 40px 16px;
+  @include large-screens {
+    @include flex(row, center, center, 32px);
+    flex-wrap: wrap;
+    padding: 48px 32px;
+    text-align: center;
+  }
+  @include extra-large-screens { flex-wrap: nowrap; gap: 48px; padding: 86px $page-padding; }
+
+  &__item {
+    @include flex(row-reverse, flex-end, center, 16px);
+    @include large-screens { flex-direction: row; justify-content: flex-start; gap: 24px; }
+  }
+  &__img {
+    flex: none;
+    width: 72px;
+    height: 56px;
+    object-fit: contain;
+    @include large-screens { width: auto; height: auto; }
+  }
+  &__title { margin: 0; font-size: em($m-h3); @include large-screens { max-width: 16ch; } }
 }
+
+.categories__title, .categories__view-all { 
+  background: $surface-light; 
+}
+
+.categories__title {
+  margin: 0;
+  padding: 40px 16px 8px;
+  @include large-screens { padding: 56px $page-padding 8px; font-size: em($h2); }
+  @include extra-large-screens { padding-inline: 120px; }
+}
+.categories__view-all {
+  display: block;
+  padding: 0 16px 16px;
+  font-weight: 600;
+  &:hover { color: $accent-dark; text-decoration: underline; }
+  @include large-screens { padding: 0 $page-padding 24px; font-size: em($label); }
+  @include extra-large-screens { padding-inline: 120px; }
+}
+
+.categories {
+  @include grid(2, 24px 20px);
+  padding: 0 16px 40px;
+  background: $surface-light;
+  @include large-screens {
+    @include grid(4, 32px);
+    padding: 0 $page-padding 48px;
+  }
+  @include extra-large-screens { gap: 76px; padding: 0 120px 86px; }
+
+  &__item {
+    @include flex(column, flex-start, center, 16px);
+    padding: 24px 16px;
+    @include card($radius-l);
+    text-align: center;
+    img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+    @include large-screens {
+      gap: 28px;
+      padding: 30px 16px 45px;
+      img { width: 100%; max-width: 124px; height: auto; aspect-ratio: 1; }
+    }
+  }
+  &__item-title { @include text-style($m-h3, $h3); }
+  &__item-link {
+    font-size: em($m-label);
+    font-weight: 600;
+    color: $text;
+    &:hover { color: $accent; }
+    @include large-screens { font-size: em($label); }
+  }
+}
+
+.feedbacks {
+  background: $surface;
+  padding: 0 16px;
+  @include large-screens { padding: 0 $page-padding; }
+  @include extra-large-screens { padding-inline: 96px; }
+
+  &__title {
+    padding-top: 40px;
+    @include large-screens { padding-top: 48px; font-size: em($h2); }
+  }
+  &__average {
+    margin: 12px 0 32px;
+    color: $text;
+    font-size: em($m-body);
+    @include large-screens { margin-bottom: 40px; }
+  }
+}
+
+.feedbacks:has(.feedbacks__item) {
+  @include grid(1, 16px);
+  padding-bottom: 48px;
+  @include large-screens { @include grid(3, 24px); padding-bottom: 64px; }
+}
+
+.feedbacks__item {
+  @include flex(column, flex-start, stretch, 20px);
+  padding: 32px;
+  background: $surface-light;
+  border-radius: $radius-l;
+  @include large-screens { gap: 44px; }
+}
+.feedbacks__rating { margin: 0; color: $text; letter-spacing: 2px; font-size: em($m-body); }
+.feedbacks__text {
+  margin: 0;
+  font-size: em($m-body);
+  line-height: 1.5;
+  @include large-screens { font-size: em($body); }
+}
+.feedbacks__author { @include flex-center(16px); margin-top: auto; }
+.feedbacks__author-name {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: $accent;
+  font-size: em($h3);
+  font-weight: 700;
+  font-family: $font-heading;
+}
+.feedbacks__author-title { margin: 0; font-weight: 600; font-size: em($label); line-height: 1.3; }
+.feedbacks__author-role { margin: 0; font-weight: 600; font-size: em($m-caption); line-height: 1.3; color: $text; }

@@ -1,0 +1,87 @@
+
+.nav, .catalog__header, .product-details__header, .cart__header {
+  @include flex(row, space-between, center, 16px);
+  flex-wrap: wrap;
+  min-height: 80px;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: $m-body;
+  
+  @include large-screens { justify-content: center; gap: 16px 48px; padding: 12px 64px; }
+}
+
+.nav__logo { height: 56px; width: auto; }
+.nav__logo, .nav__toggle + a { margin-inline: auto; @include large-screens { margin-inline: 0; } }
+
+.nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  @include large-screens { display: none; }
+}
+.nav__toggle-bar {
+  display: block;
+  width: 28px;
+  height: 22px;
+  background: linear-gradient($accent 0 3px, transparent 3px 9.5px, $accent 9.5px 12.5px, transparent 12.5px 19px, $accent 19px 22px);
+  background-size: 100% 100%;
+  border-radius: 2px;
+}
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar { background: linear-gradient(45deg, transparent 45%, $accent 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, $accent 45% 55%, transparent 55%); }
+
+.nav__menu {
+  @include flex-center(16px);
+  justify-content: center;
+  order: 3;
+  flex: 1 1 100%;
+  display: none;
+  &.is-open { display: flex; @include animate(fade, $transition-fast); }
+  @include large-screens { display: flex; gap: 48px; order: 0; flex: none; }
+}
+
+.nav__link {
+  font-size: em($m-body);
+  font-weight: 400;
+  &:hover { color: var(--color-accent); }
+}
+
+.nav__search-form {
+  order: 4;
+  flex: 1 1 100%;
+  &[hidden] { display: none; }
+  @include large-screens { order: 0; flex: none; width: 260px; margin-left: -32px; }
+}
+.nav__search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 20px;
+  background: $surface;
+  color: $text;
+  border: $border-width solid $stroke;
+  border-radius: $radius-pill;
+  font: inherit;
+  font-size: em($m-body);
+
+  &::placeholder { color: $text-muted; }
+  &:focus, &:focus-visible { outline: none; }
+}
+
+.nav__search,.nav__cart {
+  display: inline-flex;
+  padding: 6px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  img { 
+    width: 24px; 
+    height: 24px; 
+  }
+}

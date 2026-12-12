@@ -1,4 +1,13 @@
-// _grid.scss
-@use "../abstracts/mixins" as *;
-
 .container { @include container(); }
+
+.row { @include row(); }
+
+@mixin col-classes($prefix) {
+  @for $i from 1 through $grid-columns {
+    .#{$prefix}-#{$i} { @include col($i); }
+  }
+}
+
+@include col-classes("col");
+@include large-screens { @include col-classes("col-md"); }
+@include extra-large-screens { @include col-classes("col-lg"); }

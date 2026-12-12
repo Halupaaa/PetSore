@@ -1,14 +1,50 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$accent: #f5a623;
+$stroke: #e1ad01;
+$accent-dark: #2a2118;
+$surface: #ffffff;
+$surface-light: #f0c47c;
+$text: #1b1e22;
+$text-muted: #5c636e;
+$error: #b3261e;
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$font-heading: "Alfa Slab One", Georgia, serif;
+$font-body: "Inter Regular", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+$h1: 72px;
+$h2: 40px;
+$h3: 24px;
+$body: 20px;
+$label: 15px;
+$caption: 13px;
+
+$m-h1: 40px;
+$m-h2: 28px;
+$m-h3: 20px;
+$m-body: 16px;
+$m-label: 14px;
+$m-caption: 13px;
+
+$large-screen: 768px;
+$extra-large-screen: 1280px;
+
+$container-max: 1200px;
+$gutter: 24px;
+$grid-gap: 1.9%;
+$page-padding: 64px;
+$page-padding-wide: 80px;
+$grid-columns: 12;
+
+$radius-s: 12px;
+$radius-m: 20px;
+$radius-l: 24px;
+$radius-pill: 999px;
+$border-width: 2px;
+
+$transition-fast: .15s;
+$transition-base: .3s;

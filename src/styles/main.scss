@@ -1,10 +1,17 @@
-// Main SCSS entry
-@use "abstracts/variables";
-@use "abstracts/functions";
-@use "abstracts/mixins";
-@use "base/reset";
-@use "base/typography";
-@use "layout/grid";
-@use "layout/header";
-@use "layout/footer";
-@use "pages/home";
+@import "vendors/fonts";
+@import "abstracts/functions";
+@import "abstracts/variables";
+@import "abstracts/mixins";
+@import "base/reset";
+@import "base/typography";
+@import "base/utilities";
+@import "base/animations";
+@import "themes/default";
+@import "layout/grid";
+@import "layout/nav";
+@import "layout/footer";
+@import "components/buttons";
+@import "pages/home";
+@import "pages/catalog";
+@import "pages/product";
+@import "base/print";

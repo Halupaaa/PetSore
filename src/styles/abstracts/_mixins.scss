@@ -1,21 +1,77 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
+@mixin large-screens {
+  @media only screen and (min-width: $large-screen) {
+    @content;
+  }
+}
+
+@mixin extra-large-screens {
+  @media only screen and (min-width: $extra-large-screen) {
+    @content;
+  }
+}
+
+@mixin container($max: $container-max, $padding: 16px) {
   width: 100%;
   max-width: $max;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: $padding;
 }
 
-@mixin flex-center($gap: 8px) {
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
   display: flex;
-  align-items: center;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+@mixin flex-center($gap: 8px) { @include flex(row, flex-start, center, $gap); }
+
+@mixin grid($columns: 1, $gap: $gutter) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
   gap: $gap;
 }
 
-@mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
-  } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
+@mixin row($gap: $grid-gap) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: $gap;
+  row-gap: $gutter;
+}
+@mixin col($span: 12, $columns: $grid-columns, $gap: $grid-gap) {
+  $width: $span * col-width($columns, 100%, $gap) + ($span - 1) * $gap;
+  flex: 0 0 $width;
+  max-width: $width;
+}
+
+@mixin text-style($mobile, $desktop: $mobile, $line-height: null, $weight: null) {
+  font-size: em($mobile);
+  @if $line-height { line-height: $line-height; }
+  @if $weight { font-weight: $weight; }
+  @if $desktop != $mobile {
+    @include large-screens { font-size: em($desktop); }
   }
+}
+
+@mixin card($radius: $radius-l, $background: $surface, $border: $stroke) {
+  background: $background;
+  border: $border-width solid $border;
+  border-radius: $radius;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin animate($name, $duration: $transition-base, $easing: ease-out, $delay: 0s) {
+  animation: $name $duration $easing $delay both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }

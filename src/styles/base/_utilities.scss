@@ -1,0 +1,24 @@
+
+$spacing: (0: 0, 1: $space-1, 2: $space-2, 3: $space-3, 4: $space-4, 5: $space-5);
+$sides: (t: top, r: right, b: bottom, l: left);
+
+@each $key, $value in $spacing {
+  .m-#{$key}  { margin: $value; }
+  .p-#{$key}  { padding: $value; }
+  .mx-#{$key} { margin-inline: $value; }
+  .my-#{$key} { margin-block: $value; }
+  .px-#{$key} { padding-inline: $value; }
+  .py-#{$key} { padding-block: $value; }
+  @each $s, $prop in $sides {
+    .m#{$s}-#{$key} { margin-#{$prop}: $value; }
+    .p#{$s}-#{$key} { padding-#{$prop}: $value; }
+  }
+}
+
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+.visually-hidden { @include visually-hidden; }
+.hidden { display: none !important; }
+.hide-mobile { @media (max-width: #{$large-screen - 1px}) { display: none !important; } }
+.show-mobile { @include large-screens { display: none !important; } }

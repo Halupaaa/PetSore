@@ -1,0 +1,44 @@
+
+.button-primary,
+.button-secondary,
+.button-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: $radius-pill;
+  font-family: $font-body;
+  font-size: em($m-label);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color $transition-fast, transform $transition-fast;
+
+  &:active { transform: translateY(1px); }
+  &:focus-visible { outline: 2px solid $accent-dark; outline-offset: 2px; }
+}
+
+.button-primary { background: $accent-dark; color: $accent; &:hover { background: lighten($accent-dark, 18%); } }
+.button-secondary { background: $surface-light; color: $accent-dark; &:hover { background: darken($surface-light, 8%); } }
+.button-count {
+  background: $surface;
+  color: $accent-dark;
+  border: 1px solid $accent;
+  cursor: default;
+  gap: 16px;
+  &:hover { background: darken($surface, 4%); }
+}
+
+.button-count__btn {
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+
+  &:disabled { opacity: .35; cursor: default; }
+  &:focus-visible { outline: 2px solid $accent-dark; outline-offset: 2px; border-radius: 4px; }
+}
+.button-count__value { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }

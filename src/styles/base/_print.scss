@@ -1,0 +1,17 @@
+@media print {
+  .nav, .catalog__header, .product-details__header, .cart__header,
+  .footer, .catalog__footer, .product-details__footer,
+  .hero__button, .button-primary, .button-secondary, .button-count,
+  .catalog__filters, .no-print {
+    display: none !important;
+  }
+
+  * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+
+  body { font-size: 12pt; }
+  a { text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10pt; }
+  img { max-width: 100% !important; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .catalog__item, .product-details__cart-item { break-inside: avoid; border: 1px solid #000 !important; }
+}
